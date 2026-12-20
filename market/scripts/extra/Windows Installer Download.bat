@@ -117,7 +117,7 @@ function Get-LatestStableWingetRelease {
     try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         $api = 'https://api.github.com/repos/microsoft/winget-cli/releases/latest'
-        $r = Invoke-RestMethod -Uri $api -Headers @{ 'User-Agent' = 'Sibixel-Scripts-Winget/1.0' } -TimeoutSec 20
+        $r = Invoke-RestMethod -Uri $api -Headers @{ 'User-Agent' = 'Sibixel-Scripts-Winget/1.0.1' } -TimeoutSec 20
         if (-not $r -or $r.prerelease -or -not $r.tag_name) {
             return @{ Ok = $false; Version = $null; Asset = $null; Error = 'Unexpected release metadata format.' }
         }
@@ -150,19 +150,49 @@ function Download-AndValidateMsixBundle($asset, $version) {
         Remove-Item -LiteralPath $partPath -Force -ErrorAction SilentlyContinue
     }
 
-    Write-Host "[DOWNLOAD] Downloading Microsoft App Installer ($($asset.name))..."
+    Write-Host "[DOWNLOAD] Downloading Microsoft App Installer ($($asset.name))"
     Write-Host "[DOWNLOAD] Destination: $downloadDir"
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-    $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
-    if ($curl) {
-        & $curl.Source --location --fail --show-error --compressed -A 'Sibixel-Scripts-Winget/1.0' $asset.browser_download_url -o $partPath
-        if ($LASTEXITCODE -ne 0) {
-            if (Test-Path -LiteralPath $partPath) { Remove-Item -LiteralPath $partPath -Force -ErrorAction SilentlyContinue }
-            throw "Download failed (curl exit code: $LASTEXITCODE)."
+    $req = [System.Net.HttpWebRequest]::Create($asset.browser_download_url)
+    $req.UserAgent = 'Sibixel-Scripts-Winget/1.0.1'
+    $req.AllowAutoRedirect = $true
+    $req.Timeout = 30000
+    $resp = $req.GetResponse()
+    $totalBytes = $resp.ContentLength
+    $inStream = $resp.GetResponseStream()
+    $outStream = [System.IO.File]::Create($partPath)
+    $buffer = New-Object byte[] 262144
+    $downloaded = [long]0
+    $lastPct = -1
+    $sw = [System.Diagnostics.Stopwatch]::StartNew()
+    $lastTick = [long]0
+
+    try {
+        while (($read = $inStream.Read($buffer, 0, $buffer.Length)) -gt 0) {
+            $outStream.Write($buffer, 0, $read)
+            $downloaded += $read
+            if ($totalBytes -gt 0) {
+                $pct = [int][Math]::Floor(($downloaded * 100.0) / $totalBytes)
+                if ($pct -gt 100) { $pct = 100 }
+                if (($pct -ge $lastPct + 10) -or ($pct -eq 100 -and $lastPct -lt 100)) {
+                    $lastPct = $pct
+                    $filled = [int][Math]::Round(($pct / 100.0) * 24)
+                    $bar = ('━' * $filled) + ('─' * (24 - $filled))
+                    $dlMb = [Math]::Round($downloaded / 1MB, 1)
+                    $totMb = [Math]::Round($totalBytes / 1MB, 1)
+                    Write-Host ("[PROGRESS] $bar  $pct%  ($dlMb MB / $totMb MB)")
+                }
+            } elseif ($sw.ElapsedMilliseconds - $lastTick -ge 2000) {
+                $lastTick = $sw.ElapsedMilliseconds
+                $dlMb = [Math]::Round($downloaded / 1MB, 1)
+                Write-Host ("[PROGRESS] Downloading... $dlMb MB")
+            }
         }
-    } else {
-        Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $partPath -UseBasicParsing -TimeoutSec 180
+    } finally {
+        $outStream.Dispose()
+        $inStream.Dispose()
+        $resp.Dispose()
     }
 
     Write-Host '[DOWNLOAD] Validating downloaded package...'
