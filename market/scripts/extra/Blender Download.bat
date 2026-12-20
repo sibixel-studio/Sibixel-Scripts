@@ -32,7 +32,7 @@ exit /b %PS_EXIT%
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Sibixel-Scripts-Blender/1.0.0'
+$ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Sibixel-Scripts-Blender/1.0.2'
 $downloadDir = Join-Path $env:USERPROFILE 'Downloads'
 if (-not (Test-Path -LiteralPath $downloadDir)) { New-Item -ItemType Directory -Path $downloadDir -Force | Out-Null }
 
@@ -55,18 +55,38 @@ if (-not $archTag) {
 
 $partPath = $null
 try {
-    $dlPage = Invoke-WebRequest -Uri 'https://www.blender.org/download/' -UseBasicParsing -UserAgent $ua -TimeoutSec 30
-    $pattern = "https?://[^""'\s<>]+/blender-([0-9]+\.[0-9]+\.[0-9]+)-$archTag\.msi"
-    $m = [regex]::Match($dlPage.Content, $pattern, 'IgnoreCase')
-    if (-not $m.Success) {
-        throw "Could not locate the latest stable Blender $archLabel MSI installer on blender.org."
+    $relPage = Invoke-WebRequest -Uri 'https://download.blender.org/release/' -UseBasicParsing -UserAgent $ua -TimeoutSec 30
+    $dirs = [regex]::Matches($relPage.Content, 'href="(Blender([0-9]+\.[0-9]+)/)"', 'IgnoreCase') | ForEach-Object {
+        [pscustomobject]@{ Dir = $_.Groups[1].Value; Ver = [version]$_.Groups[2].Value }
+    } | Sort-Object Ver -Descending
+
+    if (-not $dirs -or $dirs.Count -eq 0) {
+        throw 'Could not locate any Blender release directories on download.blender.org.'
     }
 
-    $rawUrl = $m.Value
-    $version = $m.Groups[1].Value
-    $msiName = "blender-$version-$archTag.msi"
-    $majorMinor = ($version -split '\.')[0..1] -join '.'
-    $directUrl = "https://download.blender.org/release/Blender$majorMinor/$msiName"
+    $selected = $null
+    $selectedDir = $null
+    foreach ($d in $dirs) {
+        $dirUrl = "https://download.blender.org/release/$($d.Dir)"
+        $dirPage = Invoke-WebRequest -Uri $dirUrl -UseBasicParsing -UserAgent $ua -TimeoutSec 30
+        $msiPattern = "href=""(blender-([0-9]+\.[0-9]+\.[0-9]+)-$archTag\.msi)"""
+        $candidates = [regex]::Matches($dirPage.Content, $msiPattern, 'IgnoreCase') | ForEach-Object {
+            [pscustomobject]@{ Name = $_.Groups[1].Value; Ver = [version]$_.Groups[2].Value }
+        } | Sort-Object Ver -Descending
+        if ($candidates -and $candidates.Count -gt 0) {
+            $selected = $candidates[0]
+            $selectedDir = $d.Dir
+            break
+        }
+    }
+
+    if (-not $selected) {
+        throw "Could not locate a stable Blender $archLabel MSI installer on download.blender.org."
+    }
+
+    $msiName = $selected.Name
+    $version = $selected.Ver.ToString()
+    $directUrl = "https://download.blender.org/release/$selectedDir$msiName"
 
     Write-Host "[INFO] Latest Stable Version: $version"
     Write-Host "[INFO] Architecture: $archLabel"
@@ -76,7 +96,7 @@ try {
     # Attempt to fetch official SHA-256 checksum from download.blender.org
     $expectedSha = $null
     try {
-        $shaUrl = "https://download.blender.org/release/Blender$majorMinor/blender-$version.sha256"
+        $shaUrl = "https://download.blender.org/release/$($selectedDir)blender-$version.sha256"
         $shaResp = Invoke-WebRequest -Uri $shaUrl -UseBasicParsing -UserAgent $ua -TimeoutSec 15
         $shaMatch = [regex]::Match($shaResp.Content, "([0-9a-fA-F]{64})\s+\*?$([regex]::Escape($msiName))", 'IgnoreCase')
         if ($shaMatch.Success) { $expectedSha = $shaMatch.Groups[1].Value.ToLower() }
@@ -96,41 +116,70 @@ try {
     $partPath = "$finalPath.part"
     if (Test-Path -LiteralPath $partPath) { Remove-Item -LiteralPath $partPath -Force -ErrorAction SilentlyContinue }
 
-    Write-Host '[DOWNLOAD] Downloading Blender Windows Installer...'
-    $req = [System.Net.HttpWebRequest]::Create($directUrl)
-    $req.UserAgent = $ua
-    $req.AllowAutoRedirect = $true
-    $req.Timeout = 30000
-    $resp = $req.GetResponse()
-    $totalBytes = $resp.ContentLength
-    $inStream = $resp.GetResponseStream()
-    $outStream = [System.IO.File]::Create($partPath)
-    $buffer = New-Object byte[] 262144
-    $downloaded = [long]0
-    $nextPct = 25
-    $sw = [System.Diagnostics.Stopwatch]::StartNew()
-    $lastTick = [long]0
+    $mirrors = @(
+        'https://download.blender.org/release/',
+        'https://mirror.freedif.org/blender/release/',
+        'https://mirrors.dotsrc.org/blender/release/',
+        'https://ftp.halifax.rwth-aachen.de/blender/release/'
+    )
 
-    try {
-        while (($read = $inStream.Read($buffer, 0, $buffer.Length)) -gt 0) {
-            $outStream.Write($buffer, 0, $read)
-            $downloaded += $read
-            if ($totalBytes -gt 0) {
-                $pct = [int][Math]::Floor(($downloaded * 100.0) / $totalBytes)
-                if ($pct -ge $nextPct) {
-                    if ($pct -gt 100) { $pct = 100 }
-                    Write-Host "[PROGRESS] $pct% - $([Math]::Round($downloaded/1MB,1)) MB / $([Math]::Round($totalBytes/1MB,1)) MB"
-                    while ($nextPct -le $pct) { $nextPct += 25 }
+    $downloadedOk = $false
+    $lastErr = $null
+    foreach ($baseMirror in $mirrors) {
+        $tryUrl = "$baseMirror$selectedDir$msiName"
+        Write-Host "[DOWNLOAD] Trying source: $baseMirror"
+        if (Test-Path -LiteralPath $partPath) { Remove-Item -LiteralPath $partPath -Force -ErrorAction SilentlyContinue }
+        try {
+            $req = [System.Net.HttpWebRequest]::Create($tryUrl)
+            $req.UserAgent = $ua
+            $req.AllowAutoRedirect = $true
+            $req.Timeout = 25000
+            $resp = $req.GetResponse()
+            $totalBytes = $resp.ContentLength
+            $inStream = $resp.GetResponseStream()
+            $outStream = [System.IO.File]::Create($partPath)
+            $buffer = New-Object byte[] 262144
+            $downloaded = [long]0
+            $nextPct = 25
+            $sw = [System.Diagnostics.Stopwatch]::StartNew()
+            $lastTick = [long]0
+
+            try {
+                while (($read = $inStream.Read($buffer, 0, $buffer.Length)) -gt 0) {
+                    $outStream.Write($buffer, 0, $read)
+                    $downloaded += $read
+                    $elapsedSec = $sw.Elapsed.TotalSeconds
+                    if ($elapsedSec -ge 10 -and ($downloaded / $elapsedSec) -lt 204800) {
+                        throw "Download speed below 200 KB/s threshold ($([Math]::Round(($downloaded / $elapsedSec) / 1KB, 1)) KB/s). Switching mirror..."
+                    }
+                    if ($totalBytes -gt 0) {
+                        $pct = [int][Math]::Floor(($downloaded * 100.0) / $totalBytes)
+                        if ($pct -ge $nextPct) {
+                            if ($pct -gt 100) { $pct = 100 }
+                            Write-Host "[PROGRESS] $pct% - $([Math]::Round($downloaded/1MB,1)) MB / $([Math]::Round($totalBytes/1MB,1)) MB"
+                            while ($nextPct -le $pct) { $nextPct += 25 }
+                        }
+                    } elseif ($sw.ElapsedMilliseconds -ge ($lastTick + 2000)) {
+                        $lastTick = $sw.ElapsedMilliseconds
+                        Write-Host "[PROGRESS] Downloading... $([Math]::Round($downloaded/1MB,1)) MB"
+                    }
                 }
-            } elseif ($sw.ElapsedMilliseconds -ge ($lastTick + 2000)) {
-                $lastTick = $sw.ElapsedMilliseconds
-                Write-Host "[PROGRESS] Downloading... $([Math]::Round($downloaded/1MB,1)) MB"
+            } finally {
+                $outStream.Dispose()
+                $inStream.Dispose()
+                $resp.Dispose()
             }
+            $downloadedOk = $true
+            break
+        } catch {
+            $lastErr = $_.Exception.Message
+            Write-Host "[INFO] Mirror failed: $lastErr"
+            if (Test-Path -LiteralPath $partPath) { Remove-Item -LiteralPath $partPath -Force -ErrorAction SilentlyContinue }
         }
-    } finally {
-        $outStream.Dispose()
-        $inStream.Dispose()
-        $resp.Dispose()
+    }
+
+    if (-not $downloadedOk) {
+        throw "All official Blender mirrors failed. Last error: $lastErr"
     }
 
     Write-Host '[INFO] Validating MSI installer...'

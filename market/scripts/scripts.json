@@ -364,7 +364,7 @@
     {
       "id": "blender-download",
       "name": "Blender Download",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "extra",
       "description": "Downloads the latest stable official Blender Windows Installer directly to the user's Downloads folder for manual installation.",
       "file": "scripts/extra/Blender Download.bat",
