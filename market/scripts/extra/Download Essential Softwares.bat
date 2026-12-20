@@ -3,7 +3,7 @@ setlocal EnableExtensions DisableDelayedExpansion
 
 set "DOWNLOAD_DIR=%USERPROFILE%\Downloads"
 set "TMP_WORK=%TEMP%\sibixel_essential_dl_%RANDOM%_%RANDOM%"
-set "UA=Sibixel-Scripts-Downloader/1.0.1"
+set "UA=Sibixel-Scripts-Downloader/1.0.2"
 
 set "TOTAL=6"
 set "SUCCESS_COUNT=0"
@@ -304,7 +304,7 @@ set "DL_PART=%DL_FINAL%.part"
 
 if exist "%DL_PART%" del /f /q "%DL_PART%" >nul 2>&1
 
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $req=[System.Net.HttpWebRequest]::Create('%DL_URL%'); $req.UserAgent='%UA%'; $req.AllowAutoRedirect=$true; $req.Timeout=30000; $resp=$req.GetResponse(); $tot=$resp.ContentLength; $in=$resp.GetResponseStream(); $out=[System.IO.File]::Create('%DL_PART%'); $buf=New-Object byte[] 262144; $dl=[long]0; $last=-1; $sw=[System.Diagnostics.Stopwatch]::StartNew(); $tick=[long]0; try { while (($r=$in.Read($buf,0,$buf.Length)) -gt 0) { $out.Write($buf,0,$r); $dl+=$r; if ($tot -gt 0) { $p=[int][Math]::Floor(($dl*100.0)/$tot); if ($p -gt 100){$p=100}; if (($p -ge $last+20) -or ($p -eq 100 -and $last -lt 100)) { $last=$p; $f=[int][Math]::Round(($p/100.0)*24); $b=('━'*$f)+('─'*(24-$f)); Write-Host ('[PROGRESS] '+$b+'  '+$p+'%  ('+[Math]::Round($dl/1MB,1)+' MB / '+[Math]::Round($tot/1MB,1)+' MB)') } } elseif ($sw.ElapsedMilliseconds - $tick -ge 2000) { $tick=$sw.ElapsedMilliseconds; Write-Host ('[PROGRESS] Downloading... '+[Math]::Round($dl/1MB,1)+' MB') } } } finally { $out.Dispose(); $in.Dispose(); $resp.Dispose() }"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $req=[System.Net.HttpWebRequest]::Create('%DL_URL%'); $req.UserAgent='%UA%'; $req.AllowAutoRedirect=$true; $req.Timeout=30000; $resp=$req.GetResponse(); $tot=$resp.ContentLength; $in=$resp.GetResponseStream(); $out=[System.IO.File]::Create('%DL_PART%'); $buf=New-Object byte[] 262144; $dl=[long]0; $last=-1; $sw=[System.Diagnostics.Stopwatch]::StartNew(); $tick=[long]0; $pctCh=[char]37; try { while (($r=$in.Read($buf,0,$buf.Length)) -gt 0) { $out.Write($buf,0,$r); $dl+=$r; if ($tot -gt 0) { $p=[int][Math]::Floor(($dl*100.0)/$tot); if ($p -gt 100){$p=100}; if (($p -ge $last+20) -or ($p -eq 100 -and $last -lt 100)) { $last=$p; $f=[int][Math]::Round(($p/100.0)*24); $b=('━'*$f)+('─'*(24-$f)); Write-Host ('[PROGRESS] '+$b+'  '+$p+$pctCh+'  ('+[Math]::Round($dl/1MB,1)+' MB / '+[Math]::Round($tot/1MB,1)+' MB)') } } elseif ($sw.ElapsedMilliseconds - $tick -ge 2000) { $tick=$sw.ElapsedMilliseconds; Write-Host ('[PROGRESS] Downloading... '+[Math]::Round($dl/1MB,1)+' MB') } } } finally { $out.Dispose(); $in.Dispose(); $resp.Dispose() }"
 if errorlevel 1 (
     if exist "%DL_PART%" del /f /q "%DL_PART%" >nul 2>&1
     exit /b 1
