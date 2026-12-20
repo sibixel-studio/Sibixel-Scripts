@@ -259,6 +259,15 @@
       "requires_admin": false
     },
     {
+      "id": "localsend-download",
+      "name": "LocalSend Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the latest stable LocalSend Windows x64 installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/LocalSend Download.bat",
+      "requires_admin": false
+    },
+    {
       "id": "microsoft-edge-cache-cleanup",
       "name": "Microsoft Edge Cache Cleanup",
       "version": "1.0.0",
@@ -342,6 +351,15 @@
       "requires_admin": false
     },
     {
+      "id": "rufus-download",
+      "name": "Rufus Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the latest stable Rufus Windows x64 executable directly to the user's Downloads folder for manual use.",
+      "file": "scripts/extra/Rufus Download.bat",
+      "requires_admin": false
+    },
+    {
       "id": "substance-3d-painter-cache-cleanup",
       "name": "Substance 3D Painter Cache Cleanup",
       "version": "1.0.0",
@@ -372,6 +390,15 @@
       "type": "extra",
       "description": "Downloads the latest Visual C++ Redistributable Runtimes All-in-One ZIP package from TechPowerUp directly to the user's Downloads folder for manual extraction and installation.",
       "file": "scripts/extra/VC++ All in One.bat",
+      "requires_admin": false
+    },
+    {
+      "id": "ventoy-download",
+      "name": "Ventoy Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the latest stable Ventoy Windows ZIP package directly to the user's Downloads folder for manual extraction.",
+      "file": "scripts/extra/Ventoy Download.bat",
       "requires_admin": false
     },
     {
