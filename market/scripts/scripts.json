@@ -369,6 +369,60 @@
       "description": "Downloads the latest stable official Blender Windows Installer directly to the user's Downloads folder for manual installation.",
       "file": "scripts/extra/Blender Download.bat",
       "requires_admin": false
+    },
+    {
+      "id": "krita-download",
+      "name": "Krita Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the latest stable official Krita Windows x64 installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/Krita Download.bat",
+      "requires_admin": false
+    },
+    {
+      "id": "microsoft-powertoys-download",
+      "name": "Microsoft PowerToys Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the latest stable Microsoft PowerToys installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/Microsoft PowerToys Download.bat",
+      "requires_admin": false
+    },
+    {
+      "id": "everything-download",
+      "name": "Everything Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the latest stable voidtools Everything Windows installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/Everything Download.bat",
+      "requires_admin": false
+    },
+    {
+      "id": "git-download",
+      "name": "Git Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the latest stable Git for Windows installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/Git Download.bat",
+      "requires_admin": false
+    },
+    {
+      "id": "anydesk-download",
+      "name": "AnyDesk Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the official AnyDesk Windows client directly to the user's Downloads folder for manual use.",
+      "file": "scripts/extra/AnyDesk Download.bat",
+      "requires_admin": false
+    },
+    {
+      "id": "python-pyrefly-install",
+      "name": "Python & Pyrefly Install",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Detects, installs, or updates Python and Pyrefly directly on your PC without leaving installer files in Downloads.",
+      "file": "scripts/extra/Python & Pyrefly Install.bat",
+      "requires_admin": false
     }
   ]
 }
