@@ -33,7 +33,7 @@ $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $pageUrl = 'https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/'
-$ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Sibixel-Scripts-VCPP/1.0.0'
+$ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Sibixel-Scripts-VCPP/1.0.1'
 $downloadDir = Join-Path $env:USERPROFILE 'Downloads'
 
 if (-not (Test-Path -LiteralPath $downloadDir)) {
@@ -59,7 +59,12 @@ try {
     }
     $dlId = $idMatch.Groups[1].Value
 
-    $shaMatch = [regex]::Match($html, '\b([0-9a-fA-F]{64})\b')
+    # Scope SHA-256 search to the latest release block preceding its download form
+    $latestBlock = $html.Substring(0, $idMatch.Index)
+    $shaMatch = [regex]::Match($latestBlock, 'SHA256:</div>\s*<div class="hash-value">([0-9a-fA-F]{64})</div>', 'IgnoreCase')
+    if (-not $shaMatch.Success) {
+        $shaMatch = [regex]::Match($latestBlock, '\b([0-9a-fA-F]{64})\b')
+    }
     $expectedSha = if ($shaMatch.Success) { $shaMatch.Groups[1].Value.ToLower() } else { $null }
 
     $releaseTitle = ($zipName -replace '\.zip$', '' -replace '-', ' ')
@@ -93,16 +98,25 @@ try {
         Remove-Item -LiteralPath $partPath -Force -ErrorAction SilentlyContinue
     }
 
-    Write-Host '[DOWNLOAD] Downloading Visual C++ Redistributable Runtimes All-in-One...'
+    Write-Host '[DOWNLOAD] Fetching available TechPowerUp mirror...'
+    $mirrorResp = Invoke-WebRequest -Uri $pageUrl -Method POST -Body "id=$dlId" -Headers @{ Referer = $pageUrl } -UseBasicParsing -UserAgent $ua -TimeoutSec 30
+    $serverMatch = [regex]::Match($mirrorResp.Content, 'name="server_id"\s+value="([^"]+)"', 'IgnoreCase')
+    if (-not $serverMatch.Success) {
+        throw 'Could not locate an active TechPowerUp mirror server ID.'
+    }
+    $serverId = $serverMatch.Groups[1].Value
+
+    Write-Host "[DOWNLOAD] Downloading Visual C++ Redistributable Runtimes All-in-One (mirror $serverId)..."
 
     # Request mirror/download URL via TechPowerUp download endpoint
     $postReq = [System.Net.HttpWebRequest]::Create($pageUrl)
     $postReq.Method = 'POST'
     $postReq.ContentType = 'application/x-www-form-urlencoded'
     $postReq.UserAgent = $ua
+    $postReq.Referer = $pageUrl
     $postReq.AllowAutoRedirect = $true
     $postReq.Timeout = 30000
-    $postBytes = [System.Text.Encoding]::ASCII.GetBytes("id=$dlId&server_id=1")
+    $postBytes = [System.Text.Encoding]::ASCII.GetBytes("id=$dlId&server_id=$serverId")
     $postReq.ContentLength = $postBytes.Length
     $reqStream = $postReq.GetRequestStream()
     try {

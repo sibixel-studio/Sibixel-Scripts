@@ -328,7 +328,7 @@
     {
       "id": "vcpp-all-in-one",
       "name": "VC++ All in One",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "extra",
       "description": "Downloads the latest Visual C++ Redistributable Runtimes All-in-One ZIP package from TechPowerUp directly to the user's Downloads folder for manual extraction and installation.",
       "file": "scripts/extra/VC++ All in One.bat",
