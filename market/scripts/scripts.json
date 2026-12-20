@@ -142,6 +142,15 @@
       "file": "scripts/Clean ZBrush Cache.bat"
     },
     {
+      "id": "clear-clipboard-history",
+      "name": "Clear Clipboard History",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Clears the current Windows clipboard content and clears Win + V clipboard history where supported.",
+      "file": "scripts/extra/Clear Clipboard History.bat",
+      "requires_admin": false
+    },
+    {
       "id": "clear-delivery-optimization-cache",
       "name": "Clear Delivery Optimization Cache",
       "version": "1.0.0",
@@ -156,6 +165,15 @@
       "type": "builtin",
       "description": "Runs the Clear DirectX Shader Cache maintenance utility.",
       "file": "scripts/Clear DirectX Shader Cache.bat"
+    },
+    {
+      "id": "clear-flush-dns-cache",
+      "name": "Clear Flush DNS Cache",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Clears the Windows DNS resolver cache using ipconfig /flushdns.",
+      "file": "scripts/extra/Clear Flush DNS Cache.bat",
+      "requires_admin": false
     },
     {
       "id": "clear-nvidia-shader-cache",
@@ -225,6 +243,24 @@
       "requires_admin": false
     },
     {
+      "id": "export-system-information",
+      "name": "Export System Information",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Exports a detailed Windows hardware, OS, disk, and network information report to a user-selected folder.",
+      "file": "scripts/extra/Export System Information.bat",
+      "requires_admin": false
+    },
+    {
+      "id": "find-empty-folders",
+      "name": "Find Empty Folders",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Scans a user-selected folder recursively (read-only) and lists all empty subfolders without deleting anything.",
+      "file": "scripts/extra/Find Empty Folders.bat",
+      "requires_admin": false
+    },
+    {
       "id": "git-download",
       "name": "Git Download",
       "version": "1.0.0",
@@ -248,6 +284,15 @@
       "type": "builtin",
       "description": "Runs the Google DriveFS Cache Cleanup maintenance utility.",
       "file": "scripts/Google DriveFS Cache Cleanup.bat"
+    },
+    {
+      "id": "internet-connection-test",
+      "name": "Internet Connection Test",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Runs a read-only diagnostic check of active network adapters, local IPv4, default gateway, internet reachability, and DNS resolution.",
+      "file": "scripts/extra/Internet Connection Test.bat",
+      "requires_admin": false
     },
     {
       "id": "krita-download",
