@@ -324,6 +324,15 @@
       "description": "Checks the installed Windows Package Manager version and downloads the latest official Microsoft App Installer package to the user's Downloads folder for manual installation or update.",
       "file": "scripts/extra/Windows Installer Download.bat",
       "requires_admin": false
+    },
+    {
+      "id": "vcpp-all-in-one",
+      "name": "VC++ All in One",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the latest Visual C++ Redistributable Runtimes All-in-One ZIP package from TechPowerUp directly to the user's Downloads folder for manual extraction and installation.",
+      "file": "scripts/extra/VC++ All in One.bat",
+      "requires_admin": false
     }
   ]
 }
