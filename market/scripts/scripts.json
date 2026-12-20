@@ -333,6 +333,33 @@
       "description": "Downloads the latest Visual C++ Redistributable Runtimes All-in-One ZIP package from TechPowerUp directly to the user's Downloads folder for manual extraction and installation.",
       "file": "scripts/extra/VC++ All in One.bat",
       "requires_admin": false
+    },
+    {
+      "id": "dotnet-desktop-runtime-download",
+      "name": ".NET Desktop Runtime Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the latest supported Microsoft .NET Desktop Runtime installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/.NET Desktop Runtime Download.bat",
+      "requires_admin": false
+    },
+    {
+      "id": "directx-runtime-download",
+      "name": "DirectX Runtime Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the official Microsoft DirectX End-User Runtimes (June 2010) package directly to the user's Downloads folder for manual extraction and installation.",
+      "file": "scripts/extra/DirectX Runtime Download.bat",
+      "requires_admin": false
+    },
+    {
+      "id": "dotnet-framework-download",
+      "name": ".NET Framework Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the official Microsoft .NET Framework 4.8.1 offline installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/.NET Framework Download.bat",
+      "requires_admin": false
     }
   ]
 }
