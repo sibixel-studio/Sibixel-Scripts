@@ -360,6 +360,15 @@
       "description": "Downloads the official Microsoft .NET Framework 4.8.1 offline installer directly to the user's Downloads folder for manual installation.",
       "file": "scripts/extra/.NET Framework Download.bat",
       "requires_admin": false
+    },
+    {
+      "id": "blender-download",
+      "name": "Blender Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the latest stable official Blender Windows Installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/Blender Download.bat",
+      "requires_admin": false
     }
   ]
 }
