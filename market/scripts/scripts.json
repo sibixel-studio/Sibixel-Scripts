@@ -2,12 +2,22 @@
   "schema_version": 1,
   "scripts": [
     {
-      "id": "amd-shader-cache-cleanup",
-      "name": "AMD Shader Cache Cleanup",
+      "id": "dotnet-desktop-runtime-download",
+      "name": ".NET Desktop Runtime Download",
       "version": "1.0.0",
-      "type": "builtin",
-      "description": "Runs the AMD Shader Cache Cleanup maintenance utility.",
-      "file": "scripts/AMD Shader Cache Cleanup.bat"
+      "type": "extra",
+      "description": "Downloads the latest supported Microsoft .NET Desktop Runtime installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/.NET Desktop Runtime Download.bat",
+      "requires_admin": false
+    },
+    {
+      "id": "dotnet-framework-download",
+      "name": ".NET Framework Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the official Microsoft .NET Framework 4.8.1 offline installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/.NET Framework Download.bat",
+      "requires_admin": false
     },
     {
       "id": "adobe-cache-cleanup",
@@ -42,6 +52,14 @@
       "file": "scripts/After Effects Disk Cache Cleanup.bat"
     },
     {
+      "id": "amd-shader-cache-cleanup",
+      "name": "AMD Shader Cache Cleanup",
+      "version": "1.0.0",
+      "type": "builtin",
+      "description": "Runs the AMD Shader Cache Cleanup maintenance utility.",
+      "file": "scripts/AMD Shader Cache Cleanup.bat"
+    },
+    {
       "id": "antigravity-ide-cache-cleanup",
       "name": "Antigravity IDE Cache Cleanup",
       "version": "1.0.0",
@@ -50,12 +68,30 @@
       "file": "scripts/Antigravity IDE Cache Cleanup.bat"
     },
     {
+      "id": "anydesk-download",
+      "name": "AnyDesk Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the official AnyDesk Windows client directly to the user's Downloads folder for manual use.",
+      "file": "scripts/extra/AnyDesk Download.bat",
+      "requires_admin": false
+    },
+    {
       "id": "blender-cache-cleanup",
       "name": "Blender Cache Cleanup",
       "version": "1.0.0",
       "type": "builtin",
       "description": "Runs the Blender Cache Cleanup maintenance utility.",
       "file": "scripts/Blender Cache Cleanup.bat"
+    },
+    {
+      "id": "blender-download",
+      "name": "Blender Download",
+      "version": "1.0.2",
+      "type": "extra",
+      "description": "Downloads the latest stable official Blender Windows Installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/Blender Download.bat",
+      "requires_admin": false
     },
     {
       "id": "blender-temporary-files-cleanup",
@@ -154,12 +190,48 @@
       "file": "scripts/Delete Temp and Prefetch.bat"
     },
     {
+      "id": "directx-runtime-download",
+      "name": "DirectX Runtime Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the official Microsoft DirectX End-User Runtimes (June 2010) package directly to the user's Downloads folder for manual extraction and installation.",
+      "file": "scripts/extra/DirectX Runtime Download.bat",
+      "requires_admin": false
+    },
+    {
       "id": "disable-online-windows-results",
       "name": "Disable Online Windows Results",
       "version": "1.0.0",
       "type": "builtin",
       "description": "Runs the Disable Online Windows Results maintenance utility.",
       "file": "scripts/Disable Online Windows Results.bat"
+    },
+    {
+      "id": "download-essential-softwares",
+      "name": "Download Essential Softwares",
+      "version": "1.0.1",
+      "type": "extra",
+      "description": "Downloads the latest official Windows 64-bit installers for Google Chrome, 7-Zip, VLC Media Player, Sibixel Scripts, Mem Reduct, and Optimizer directly into your Downloads folder with real download progress shown in a separate CMD window. Does not install or execute the downloaded files.",
+      "file": "scripts/extra/Download Essential Softwares.bat",
+      "requires_admin": false
+    },
+    {
+      "id": "everything-download",
+      "name": "Everything Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the latest stable voidtools Everything Windows installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/Everything Download.bat",
+      "requires_admin": false
+    },
+    {
+      "id": "git-download",
+      "name": "Git Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the latest stable Git for Windows installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/Git Download.bat",
+      "requires_admin": false
     },
     {
       "id": "google-chrome-cache-cleanup",
@@ -178,12 +250,30 @@
       "file": "scripts/Google DriveFS Cache Cleanup.bat"
     },
     {
+      "id": "krita-download",
+      "name": "Krita Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the latest stable official Krita Windows x64 installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/Krita Download.bat",
+      "requires_admin": false
+    },
+    {
       "id": "microsoft-edge-cache-cleanup",
       "name": "Microsoft Edge Cache Cleanup",
       "version": "1.0.0",
       "type": "builtin",
       "description": "Runs the Microsoft Edge Cache Cleanup maintenance utility.",
       "file": "scripts/Microsoft Edge Cache Cleanup.bat"
+    },
+    {
+      "id": "microsoft-powertoys-download",
+      "name": "Microsoft PowerToys Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the latest stable Microsoft PowerToys installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/Microsoft PowerToys Download.bat",
+      "requires_admin": false
     },
     {
       "id": "mozilla-firefox-cache-cleanup",
@@ -218,12 +308,38 @@
       "file": "scripts/Photoshop Temporary Files Cleanup.bat"
     },
     {
+      "id": "pnpm-store-prune",
+      "name": "pnpm Store Prune",
+      "version": "1.0.0",
+      "type": "builtin",
+      "description": "Runs the pnpm Store Prune maintenance utility.",
+      "file": "scripts/pnpm Store Prune.bat"
+    },
+    {
+      "id": "python-pyrefly-install",
+      "name": "Python & Pyrefly Install",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Detects, installs, or updates Python and Pyrefly directly on your PC without leaving installer files in Downloads.",
+      "file": "scripts/extra/Python & Pyrefly Install.bat",
+      "requires_admin": false
+    },
+    {
       "id": "python-pip-cache-cleanup",
       "name": "Python pip Cache Cleanup",
       "version": "1.0.0",
       "type": "builtin",
       "description": "Runs the Python pip Cache Cleanup maintenance utility.",
       "file": "scripts/Python pip Cache Cleanup.bat"
+    },
+    {
+      "id": "quicklook-download",
+      "name": "QuickLook Download",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Downloads the latest stable QuickLook Windows installer directly to the user's Downloads folder for manual installation.",
+      "file": "scripts/extra/QuickLook Download.bat",
+      "requires_admin": false
     },
     {
       "id": "substance-3d-painter-cache-cleanup",
@@ -250,12 +366,48 @@
       "file": "scripts/Unreal Engine Derived Data Cache Cleanup.bat"
     },
     {
+      "id": "vcpp-all-in-one",
+      "name": "VC++ All in One",
+      "version": "1.0.1",
+      "type": "extra",
+      "description": "Downloads the latest Visual C++ Redistributable Runtimes All-in-One ZIP package from TechPowerUp directly to the user's Downloads folder for manual extraction and installation.",
+      "file": "scripts/extra/VC++ All in One.bat",
+      "requires_admin": false
+    },
+    {
       "id": "visual-studio-code-cache-cleanup",
       "name": "Visual Studio Code Cache Cleanup",
       "version": "1.0.0",
       "type": "builtin",
       "description": "Runs the Visual Studio Code Cache Cleanup maintenance utility.",
       "file": "scripts/Visual Studio Code Cache Cleanup.bat"
+    },
+    {
+      "id": "windows-hibernation-disable",
+      "name": "Windows Hibernation Disable",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Disables Windows Hibernation using the built-in Windows powercfg utility, removes the hibernation file, and makes Fast Startup unavailable. Requires administrator privileges.",
+      "file": "scripts/extra/Windows Hibernation Disable.bat",
+      "requires_admin": true
+    },
+    {
+      "id": "windows-hibernation-enable",
+      "name": "Windows Hibernation Enable",
+      "version": "1.0.0",
+      "type": "extra",
+      "description": "Enables Windows Hibernation using the built-in Windows powercfg utility. Requires administrator privileges.",
+      "file": "scripts/extra/Windows Hibernation Enable.bat",
+      "requires_admin": true
+    },
+    {
+      "id": "install-or-update-winget",
+      "name": "Windows Installer Download",
+      "version": "1.0.1",
+      "type": "extra",
+      "description": "Checks the installed Windows Package Manager version and downloads the latest official Microsoft App Installer package to the user's Downloads folder for manual installation or update.",
+      "file": "scripts/extra/Windows Installer Download.bat",
+      "requires_admin": false
     },
     {
       "id": "windows-telemetry-disable",
@@ -280,149 +432,6 @@
       "type": "builtin",
       "description": "Runs the Yarn Cache Cleanup maintenance utility.",
       "file": "scripts/Yarn Cache Cleanup.bat"
-    },
-    {
-      "id": "pnpm-store-prune",
-      "name": "pnpm Store Prune",
-      "version": "1.0.0",
-      "type": "builtin",
-      "description": "Runs the pnpm Store Prune maintenance utility.",
-      "file": "scripts/pnpm Store Prune.bat"
-    },
-    {
-      "id": "windows-hibernation-enable",
-      "name": "Windows Hibernation Enable",
-      "version": "1.0.0",
-      "type": "extra",
-      "description": "Enables Windows Hibernation using the built-in Windows powercfg utility. Requires administrator privileges.",
-      "file": "scripts/extra/Windows Hibernation Enable.bat",
-      "requires_admin": true
-    },
-    {
-      "id": "windows-hibernation-disable",
-      "name": "Windows Hibernation Disable",
-      "version": "1.0.0",
-      "type": "extra",
-      "description": "Disables Windows Hibernation using the built-in Windows powercfg utility, removes the hibernation file, and makes Fast Startup unavailable. Requires administrator privileges.",
-      "file": "scripts/extra/Windows Hibernation Disable.bat",
-      "requires_admin": true
-    },
-    {
-      "id": "download-essential-softwares",
-      "name": "Download Essential Softwares",
-      "version": "1.0.1",
-      "type": "extra",
-      "description": "Downloads the latest official Windows 64-bit installers for Google Chrome, 7-Zip, VLC Media Player, Sibixel Scripts, Mem Reduct, and Optimizer directly into your Downloads folder with real download progress shown in a separate CMD window. Does not install or execute the downloaded files.",
-      "file": "scripts/extra/Download Essential Softwares.bat",
-      "requires_admin": false
-    },
-    {
-      "id": "install-or-update-winget",
-      "name": "Windows Installer Download",
-      "version": "1.0.1",
-      "type": "extra",
-      "description": "Checks the installed Windows Package Manager version and downloads the latest official Microsoft App Installer package to the user's Downloads folder for manual installation or update.",
-      "file": "scripts/extra/Windows Installer Download.bat",
-      "requires_admin": false
-    },
-    {
-      "id": "vcpp-all-in-one",
-      "name": "VC++ All in One",
-      "version": "1.0.1",
-      "type": "extra",
-      "description": "Downloads the latest Visual C++ Redistributable Runtimes All-in-One ZIP package from TechPowerUp directly to the user's Downloads folder for manual extraction and installation.",
-      "file": "scripts/extra/VC++ All in One.bat",
-      "requires_admin": false
-    },
-    {
-      "id": "dotnet-desktop-runtime-download",
-      "name": ".NET Desktop Runtime Download",
-      "version": "1.0.0",
-      "type": "extra",
-      "description": "Downloads the latest supported Microsoft .NET Desktop Runtime installer directly to the user's Downloads folder for manual installation.",
-      "file": "scripts/extra/.NET Desktop Runtime Download.bat",
-      "requires_admin": false
-    },
-    {
-      "id": "directx-runtime-download",
-      "name": "DirectX Runtime Download",
-      "version": "1.0.0",
-      "type": "extra",
-      "description": "Downloads the official Microsoft DirectX End-User Runtimes (June 2010) package directly to the user's Downloads folder for manual extraction and installation.",
-      "file": "scripts/extra/DirectX Runtime Download.bat",
-      "requires_admin": false
-    },
-    {
-      "id": "dotnet-framework-download",
-      "name": ".NET Framework Download",
-      "version": "1.0.0",
-      "type": "extra",
-      "description": "Downloads the official Microsoft .NET Framework 4.8.1 offline installer directly to the user's Downloads folder for manual installation.",
-      "file": "scripts/extra/.NET Framework Download.bat",
-      "requires_admin": false
-    },
-    {
-      "id": "blender-download",
-      "name": "Blender Download",
-      "version": "1.0.2",
-      "type": "extra",
-      "description": "Downloads the latest stable official Blender Windows Installer directly to the user's Downloads folder for manual installation.",
-      "file": "scripts/extra/Blender Download.bat",
-      "requires_admin": false
-    },
-    {
-      "id": "krita-download",
-      "name": "Krita Download",
-      "version": "1.0.0",
-      "type": "extra",
-      "description": "Downloads the latest stable official Krita Windows x64 installer directly to the user's Downloads folder for manual installation.",
-      "file": "scripts/extra/Krita Download.bat",
-      "requires_admin": false
-    },
-    {
-      "id": "microsoft-powertoys-download",
-      "name": "Microsoft PowerToys Download",
-      "version": "1.0.0",
-      "type": "extra",
-      "description": "Downloads the latest stable Microsoft PowerToys installer directly to the user's Downloads folder for manual installation.",
-      "file": "scripts/extra/Microsoft PowerToys Download.bat",
-      "requires_admin": false
-    },
-    {
-      "id": "everything-download",
-      "name": "Everything Download",
-      "version": "1.0.0",
-      "type": "extra",
-      "description": "Downloads the latest stable voidtools Everything Windows installer directly to the user's Downloads folder for manual installation.",
-      "file": "scripts/extra/Everything Download.bat",
-      "requires_admin": false
-    },
-    {
-      "id": "git-download",
-      "name": "Git Download",
-      "version": "1.0.0",
-      "type": "extra",
-      "description": "Downloads the latest stable Git for Windows installer directly to the user's Downloads folder for manual installation.",
-      "file": "scripts/extra/Git Download.bat",
-      "requires_admin": false
-    },
-    {
-      "id": "anydesk-download",
-      "name": "AnyDesk Download",
-      "version": "1.0.0",
-      "type": "extra",
-      "description": "Downloads the official AnyDesk Windows client directly to the user's Downloads folder for manual use.",
-      "file": "scripts/extra/AnyDesk Download.bat",
-      "requires_admin": false
-    },
-    {
-      "id": "python-pyrefly-install",
-      "name": "Python & Pyrefly Install",
-      "version": "1.0.0",
-      "type": "extra",
-      "description": "Detects, installs, or updates Python and Pyrefly directly on your PC without leaving installer files in Downloads.",
-      "file": "scripts/extra/Python & Pyrefly Install.bat",
-      "requires_admin": false
     }
   ]
 }
