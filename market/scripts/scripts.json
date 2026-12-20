@@ -169,7 +169,7 @@
     {
       "id": "clear-flush-dns-cache",
       "name": "Clear Flush DNS Cache",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "extra",
       "description": "Clears the Windows DNS resolver cache using ipconfig /flushdns.",
       "file": "scripts/extra/Clear Flush DNS Cache.bat",
