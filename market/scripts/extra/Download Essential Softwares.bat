@@ -145,30 +145,19 @@ if errorlevel 1 (
 echo.
 
 :: =========================================================
-:: [5/6] Mem Reduct
+:: [5/6] Mem Reduct (v3.4)
 :: =========================================================
 echo [5/6] Mem Reduct
-echo Fetching latest release...
-set "ASSET_URL="
-set "ASSET_NAME="
-set "ASSET_SHA="
-call :fetch_github_asset "https://api.github.com/repos/henrypp/memreduct/releases/latest" "^memreduct-.*-setup\.exe$" "memreduct.json"
+echo Downloading memreduct-3.4-setup.exe...
+call :download_file "https://github.com/henrypp/memreduct/releases/download/v.3.4/memreduct-3.4-setup.exe" "memreduct-3.4-setup.exe" "NONE"
 if errorlevel 1 (
-    echo [FAILED] Unable to locate latest Mem Reduct setup installer.
+    echo [FAILED] memreduct-3.4-setup.exe
     set "STATUS_5=FAILED"
     set /a FAILED_COUNT+=1
 ) else (
-    echo Downloading %ASSET_NAME%...
-    call :download_file "%ASSET_URL%" "%ASSET_NAME%" "%ASSET_SHA%"
-    if errorlevel 1 (
-        echo [FAILED] %ASSET_NAME%
-        set "STATUS_5=FAILED"
-        set /a FAILED_COUNT+=1
-    ) else (
-        echo [SUCCESS] %ASSET_NAME%
-        set "STATUS_5=SUCCESS"
-        set /a SUCCESS_COUNT+=1
-    )
+    echo [SUCCESS] memreduct-3.4-setup.exe
+    set "STATUS_5=SUCCESS"
+    set /a SUCCESS_COUNT+=1
 )
 echo.
 
