@@ -227,7 +227,7 @@
     {
       "id": "download-essential-softwares",
       "name": "Download Essential Softwares",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "type": "extra",
       "description": "Downloads the latest official Windows 64-bit installers for Google Chrome, 7-Zip, VLC Media Player, Sibixel Scripts, Mem Reduct, and Optimizer directly into your Downloads folder with real download progress shown in a separate CMD window. Does not install or execute the downloaded files.",
       "file": "scripts/extra/Download Essential Softwares.bat",

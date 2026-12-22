@@ -117,6 +117,18 @@ try {
         Write-Host "[SUCCESS] Python $newPyVer ready."
     }
 
+    # Ensure pip is available and upgrade pip using the selected Python interpreter
+    & $pyExe -m pip --version >$null 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host '[INFO] Bootstrapping pip via ensurepip...'
+        & $pyExe -m ensurepip --upgrade
+        if ($LASTEXITCODE -ne 0) { throw "ensurepip failed with exit code $LASTEXITCODE." }
+    }
+
+    Write-Host "[UPDATE] Upgrading pip using $pyExe..."
+    & $pyExe -m pip install --upgrade pip
+    if ($LASTEXITCODE -ne 0) { throw "pip upgrade failed with exit code $LASTEXITCODE." }
+
     # Pyrefly workflow
     $pypi = Invoke-RestMethod -Uri 'https://pypi.org/pypi/pyrefly/json' -Headers @{ 'User-Agent' = $ua } -TimeoutSec 20
     $pfLatest = $pypi.info.version
@@ -135,8 +147,13 @@ try {
         $pfInstalled = $curPfVer
         Write-Host "[SKIPPED] Pyrefly $curPfVer is already up to date."
     } else {
-        Write-Host "[INSTALL] Installing/updating Pyrefly ($pfLatest) via pip..."
-        & $pyExe -m pip install --upgrade pyrefly
+        if ($curPfVer) {
+            Write-Host "[UPDATE] Updating Pyrefly ($curPfVer -> $pfLatest) via $pyExe..."
+            & $pyExe -m pip install --upgrade pyrefly
+        } else {
+            Write-Host "[INSTALL] Installing Pyrefly ($pfLatest) via $pyExe..."
+            & $pyExe -m pip install pyrefly
+        }
         if ($LASTEXITCODE -ne 0) { throw "pip install pyrefly failed with exit code $LASTEXITCODE." }
 
         $pipShowAfter = & $pyExe -m pip show pyrefly 2>$null

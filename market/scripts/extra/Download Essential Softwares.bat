@@ -3,7 +3,7 @@ setlocal EnableExtensions DisableDelayedExpansion
 
 set "DOWNLOAD_DIR=%USERPROFILE%\Downloads"
 set "TMP_WORK=%TEMP%\sibixel_essential_dl_%RANDOM%_%RANDOM%"
-set "UA=Sibixel-Scripts-Downloader/1.0.3"
+set "UA=Sibixel-Scripts-Downloader/1.0.4"
 
 set "TOTAL=6"
 set "SUCCESS_COUNT=0"
