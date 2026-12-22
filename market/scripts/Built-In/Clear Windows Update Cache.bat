@@ -2,7 +2,7 @@
 setlocal EnableExtensions EnableDelayedExpansion
 
 :: ============================================================================
-:: SIBIXEL SCRIPTS - Clear Windows Update Cache (v1.0.1)
+:: SIBIXEL SCRIPTS - Clear Windows Update Cache (v1.0.2)
 :: Utility to safely clear Windows Update download cache (%SystemRoot%\SoftwareDistribution\Download)
 :: ============================================================================
 
@@ -129,24 +129,21 @@ exit /b %PS_ERR%
 :::PS::
 :::PS::    # Stage 3: Target Path Safety Check
 :::PS::    $targetPathRaw = Join-Path $env:SystemRoot 'SoftwareDistribution\Download'
-:::PS::    if (-not (Test-Path -LiteralPath $targetPathRaw -ErrorAction SilentlyContinue)) {
+:::PS::    $targetExists = Test-Path -LiteralPath $targetPathRaw -ErrorAction SilentlyContinue
+:::PS::    if (-not $targetExists) {
 :::PS::        Write-Host ''
 :::PS::        Write-Host '  [INFO] Windows Update Download cache folder not found. Nothing to clean.' -ForegroundColor Yellow
-:::PS::        Write-Host ''
-:::PS::        Write-Host '===================================================' -ForegroundColor Green
-:::PS::        Write-Host ' NOTHING TO CLEAN: Windows Update Download folder absent.' -ForegroundColor Green
-:::PS::        Write-Host '===================================================' -ForegroundColor Green
-:::PS::        exit 0
-:::PS::    }
+:::PS::        $resolvedPath = $targetPathRaw
+:::PS::    } else {
+:::PS::        $resolvedPath = [System.IO.Path]::GetFullPath($targetPathRaw)
+:::PS::        $normalized = $resolvedPath.TrimEnd('\').ToLower()
+:::PS::        $expectedSuffix = '\softwaredistribution\download'
 :::PS::
-:::PS::    $resolvedPath = [System.IO.Path]::GetFullPath($targetPathRaw)
-:::PS::    $normalized = $resolvedPath.TrimEnd('\').ToLower()
-:::PS::    $expectedSuffix = '\softwaredistribution\download'
-:::PS::
-:::PS::    if (-not $normalized.EndsWith($expectedSuffix)) {
-:::PS::        Write-Host ''
-:::PS::        Write-Host "  [FATAL ERROR] Path safety check failed: $resolvedPath" -ForegroundColor Red
-:::PS::        exit 1
+:::PS::        if (-not $normalized.EndsWith($expectedSuffix)) {
+:::PS::            Write-Host ''
+:::PS::            Write-Host "  [FATAL ERROR] Path safety check failed: $resolvedPath" -ForegroundColor Red
+:::PS::            exit 1
+:::PS::        }
 :::PS::    }
 :::PS::
 :::PS::    # Stage 4: Detect Service State
@@ -216,7 +213,12 @@ exit /b %PS_ERR%
 :::PS::    $skippedItemsCount = 0
 :::PS::    $recoveredTarget   = [long]0
 :::PS::
-:::PS::    $topLevelItems = @(Get-ChildItem -LiteralPath $resolvedPath -Force -ErrorAction SilentlyContinue)
+:::PS::    if ($targetExists) {
+:::PS::        $topLevelItems = @(Get-ChildItem -LiteralPath $resolvedPath -Force -ErrorAction SilentlyContinue)
+:::PS::    } else {
+:::PS::        $topLevelItems = @()
+:::PS::        Write-Host '  Skipping Windows Update Download cache cleanup (folder not found).' -ForegroundColor DarkGray
+:::PS::    }
 :::PS::    foreach ($item in $topLevelItems) {
 :::PS::        $itemSizeBytes = [long]0
 :::PS::        if ($item.PSIsContainer) {
