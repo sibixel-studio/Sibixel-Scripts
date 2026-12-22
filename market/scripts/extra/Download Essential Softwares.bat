@@ -3,7 +3,7 @@ setlocal EnableExtensions DisableDelayedExpansion
 
 set "DOWNLOAD_DIR=%USERPROFILE%\Downloads"
 set "TMP_WORK=%TEMP%\sibixel_essential_dl_%RANDOM%_%RANDOM%"
-set "UA=Sibixel-Scripts-Downloader/1.0.2"
+set "UA=Sibixel-Scripts-Downloader/1.0.3"
 
 set "TOTAL=6"
 set "SUCCESS_COUNT=0"
@@ -47,14 +47,14 @@ mkdir "%TMP_WORK%" >nul 2>&1
 :: [1/6] Google Chrome
 :: =========================================================
 echo [1/6] Google Chrome
-echo Downloading latest official Chrome x64 installer...
-call :download_file "https://dl.google.com/tag/s/appguid%%3D%%7B8A69D345-D564-463C-AFF1-A69D9E530F96%%7D%%26lang%%3Den%%26browser%%3D4%%26usagestats%%3D0%%26appname%%3DGoogle%%2520Chrome%%26needsadmin%%3Dprefers%%26ap%%3Dx64-stable-statsdef_1%%26installdataindex%%3Dempty/update2/installers/ChromeSetup.exe" "ChromeSetup.exe" "NONE"
+echo Downloading latest official Google Chrome installer...
+call :download_chrome
 if errorlevel 1 (
     echo [FAILED] Google Chrome
     set "STATUS_1=FAILED"
     set /a FAILED_COUNT+=1
 ) else (
-    echo [SUCCESS] ChromeSetup.exe
+    echo [SUCCESS] %CHROME_FINAL_NAME%
     set "STATUS_1=SUCCESS"
     set /a SUCCESS_COUNT+=1
 )
@@ -328,4 +328,49 @@ if errorlevel 1 (
 powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; if (-not (Test-Path -LiteralPath '%DL_FINAL%')) { Write-Host '[ERROR] Final file missing after move.'; exit 1 }; if ((Get-Item -LiteralPath '%DL_FINAL%').Length -le 0) { Write-Host '[ERROR] Final file is empty.'; exit 1 }; exit 0"
 if errorlevel 1 exit /b 1
 
+exit /b 0
+
+:: =========================================================
+:: SUBROUTINE: download_chrome
+:: =========================================================
+:download_chrome
+set "CHROME_URL=https://dl.google.com/chrome/install/latest/chrome_installer.exe"
+set "CHROME_OUT_INFO=%TMP_WORK%\chrome_path.txt"
+set "CHROME_FINAL="
+set "CHROME_FINAL_NAME=chrome_installer.exe"
+
+if exist "%CHROME_OUT_INFO%" del /f /q "%CHROME_OUT_INFO%" >nul 2>&1
+powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $dir='%DOWNLOAD_DIR%'; $name='chrome_installer.exe'; $p=Join-Path $dir $name; $n=1; while (Test-Path -LiteralPath $p) { $p=Join-Path $dir ('chrome_installer ('+$n+').exe'); $n++ }; [System.IO.File]::WriteAllText('%CHROME_OUT_INFO%', ($p+'|'+[System.IO.Path]::GetFileName($p)), (New-Object System.Text.UTF8Encoding($false)))"
+if errorlevel 1 exit /b 1
+if not exist "%CHROME_OUT_INFO%" exit /b 1
+
+for /f "usebackq tokens=1,2 delims=|" %%A in ("%CHROME_OUT_INFO%") do (
+    set "CHROME_FINAL=%%A"
+    set "CHROME_FINAL_NAME=%%B"
+)
+if not defined CHROME_FINAL exit /b 1
+
+set "CHROME_PART=%CHROME_FINAL%.part"
+if exist "%CHROME_PART%" del /f /q "%CHROME_PART%" >nul 2>&1
+
+curl.exe -L --fail --no-progress-meter --show-error -A "%UA%" -o "%CHROME_PART%" "%CHROME_URL%"
+if errorlevel 1 (
+    if exist "%CHROME_PART%" del /f /q "%CHROME_PART%" >nul 2>&1
+    exit /b 1
+)
+
+powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; try { $p='%CHROME_PART%'; $fi=Get-Item -LiteralPath $p; if ($fi.Length -le 0) { Write-Host '[ERROR] Downloaded Chrome installer is empty.'; exit 1 }; $fs=[System.IO.File]::OpenRead($p); try { $b1=$fs.ReadByte(); $b2=$fs.ReadByte() } finally { $fs.Dispose() }; if ($b1 -ne 0x4D -or $b2 -ne 0x5A) { Write-Host '[ERROR] Downloaded Chrome file is not a valid Windows executable.'; exit 1 }; $sig=Get-AuthenticodeSignature -LiteralPath $p -ErrorAction SilentlyContinue; if ($sig -and $sig.Status -eq 'HashMismatch') { Write-Host '[ERROR] Chrome signature HashMismatch.'; exit 1 }; if ($sig -and $sig.SignerCertificate) { Write-Host ('[VERIFIED] Signature: '+$sig.Status+' | '+$sig.SignerCertificate.Subject) }; exit 0 } catch { exit 1 }"
+if errorlevel 1 (
+    if exist "%CHROME_PART%" del /f /q "%CHROME_PART%" >nul 2>&1
+    exit /b 1
+)
+
+move /y "%CHROME_PART%" "%CHROME_FINAL%" >nul
+if errorlevel 1 (
+    if exist "%CHROME_PART%" del /f /q "%CHROME_PART%" >nul 2>&1
+    exit /b 1
+)
+
+powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $fi=Get-Item -LiteralPath '%CHROME_FINAL%'; if ($fi.Length -le 0) { exit 1 }; Write-Host ('[INFO] Saved: '+$fi.Name+' ('+[Math]::Round($fi.Length/1MB,1)+' MB)')"
+if errorlevel 1 exit /b 1
 exit /b 0
