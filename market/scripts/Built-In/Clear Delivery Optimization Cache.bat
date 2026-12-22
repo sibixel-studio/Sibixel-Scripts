@@ -2,7 +2,7 @@
 setlocal EnableExtensions EnableDelayedExpansion
 
 :: ============================================================================
-:: SIBIXEL SCRIPTS - Clear Delivery Optimization Cache
+:: SIBIXEL SCRIPTS - Clear Delivery Optimization Cache (v1.0.1)
 :: Utility to safely clear Windows Delivery Optimization cache
 :: ============================================================================
 
@@ -208,12 +208,32 @@ exit /b %PS_ERR%
 :::PS::        Write-Host '  No cleanup required.' -ForegroundColor Yellow
 :::PS::
 :::PS::        Write-Host ''
+:::PS::    # Policy Configuration: Disable Delivery Optimization Peer-to-Peer Sharing (DODownloadMode = 0)
+:::PS::    function Set-DOP2PDisabled {
+:::PS::        $polPath = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization'
+:::PS::        try {
+:::PS::            if (-not (Test-Path -LiteralPath $polPath)) {
+:::PS::                New-Item -Path $polPath -Force -ErrorAction Stop | Out-Null
+:::PS::            }
+:::PS::            New-ItemProperty -Path $polPath -Name 'DODownloadMode' -Value 0 -PropertyType DWord -Force -ErrorAction Stop | Out-Null
+:::PS::            $verify = (Get-ItemProperty -Path $polPath -Name 'DODownloadMode' -ErrorAction Stop).DODownloadMode
+:::PS::            if ([int]$verify -eq 0) {
+:::PS::                return @{ Ok = $true; Status = 'Disabled (DODownloadMode = 0)' }
+:::PS::            }
+:::PS::            return @{ Ok = $false; Status = 'FAILED (Verification mismatch)' }
+:::PS::        } catch {
+:::PS::            return @{ Ok = $false; Status = "FAILED ($_)" }
+:::PS::        }
+:::PS::    }
+:::PS::
 :::PS::        Write-Host '[ SERVICE RESTORATION ]' -ForegroundColor Cyan
 :::PS::        Write-Host "  $svcName service preserved in $svcStateBefore state (matching initial state)." -ForegroundColor DarkGray
 :::PS::
 :::PS::        Write-Host ''
+:::PS::        $p2p = Set-DOP2PDisabled
 :::PS::        Write-Host '[ RESULT ]' -ForegroundColor Cyan
-:::PS::        Write-Host '  Overall Status:            NOTHING TO CLEAN' -ForegroundColor Yellow
+:::PS::        Write-Host "  Overall Status:            $(if ($p2p.Ok) { 'SUCCESS' } else { 'PARTIAL SUCCESS' })" -ForegroundColor $(if ($p2p.Ok) { 'Green' } else { 'Yellow' })
+:::PS::        Write-Host "  P2P Sharing Policy:        $($p2p.Status)" -ForegroundColor $(if ($p2p.Ok) { 'Green' } else { 'Red' })
 :::PS::        Write-Host "  Service State Before:      $svcStateBefore" -ForegroundColor White
 :::PS::        Write-Host "  Service State After:       $svcStateBefore" -ForegroundColor White
 :::PS::        Write-Host '  Service Restoration:       PRESERVED (Kept as found before cleanup)' -ForegroundColor White
@@ -365,8 +385,11 @@ exit /b %PS_ERR%
 :::PS::    if (-not $cmdletSuccess -and $deletedCount -eq 0 -and $validPaths.Count -eq 0) { $overallStatus = 'FAILED' }
 :::PS::
 :::PS::    Write-Host ''
+:::PS::    $p2p = Set-DOP2PDisabled
+:::PS::    if (-not $p2p.Ok -and $overallStatus -eq 'SUCCESS') { $overallStatus = 'PARTIAL SUCCESS' }
 :::PS::    Write-Host '[ RESULT ]' -ForegroundColor Cyan
 :::PS::    Write-Host "  Overall Status:            $overallStatus" -ForegroundColor $(if ($overallStatus -eq 'SUCCESS') { 'Green' } elseif ($overallStatus -eq 'PARTIAL SUCCESS') { 'Yellow' } else { 'Red' })
+:::PS::    Write-Host "  P2P Sharing Policy:        $($p2p.Status)" -ForegroundColor $(if ($p2p.Ok) { 'Green' } else { 'Red' })
 :::PS::    Write-Host "  Service State Before:      $svcStateBefore" -ForegroundColor White
 :::PS::    Write-Host "  Service State After:       $svcStateAfter" -ForegroundColor White
 :::PS::    Write-Host "  Service Restoration:       $svcRestorationResult" -ForegroundColor White

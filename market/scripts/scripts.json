@@ -153,7 +153,7 @@
     {
       "id": "clear-delivery-optimization-cache",
       "name": "Clear Delivery Optimization Cache",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "builtin",
       "description": "Runs the Clear Delivery Optimization Cache maintenance utility.",
       "file": "scripts/Built-In/Clear Delivery Optimization Cache.bat"
@@ -202,7 +202,7 @@
     {
       "id": "delete-temp-and-prefetch",
       "name": "Delete Temp and Prefetch",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "builtin",
       "description": "Runs the Delete Temp and Prefetch maintenance utility.",
       "file": "scripts/Built-In/Delete Temp and Prefetch.bat"
