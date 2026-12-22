@@ -1,8 +1,15 @@
 /* ================= SUBPAGE HEADER ================= */
 .page-header {
+  position: relative;
+  overflow: hidden;
   padding: 4rem 0 3rem;
   border-bottom: 1px solid var(--border-hairline);
   background: var(--bg-deep);
+}
+
+.page-header > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .page-title {
@@ -54,31 +61,10 @@
 
 .hero-title {
   margin: 0 0 1.25rem;
-  font-size: clamp(2.3rem, 5vw, 3.6rem);
+  font-size: clamp(1.9rem, 7.2vw, 3.6rem);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.12;
-  min-height: 2.3em;
-}
-
-.hero-rotator-phrase {
-  display: inline-block;
-  will-change: opacity, transform;
-  transition: opacity 0.36s var(--ease), transform 0.36s var(--ease);
-}
-
-.hero-rotator-phrase.no-transition {
-  transition: none !important;
-}
-
-.hero-rotator-phrase.is-exiting {
-  opacity: 0;
-  transform: translateY(-10px);
-}
-
-.hero-rotator-phrase.is-entering {
-  opacity: 0;
-  transform: translateY(10px);
 }
 
 .hero-subtitle {
@@ -148,6 +134,19 @@
   grid-template-columns: 1.1fr 0.9fr;
   gap: 1.5rem;
   align-items: start;
+}
+
+.download-hero-panel,
+.latest-release-highlight,
+.compare-panel,
+.release-card,
+.license-doc,
+.explorer-nav,
+.explorer-stage,
+.faq-item {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
 }
 
 .download-hero-panel {
@@ -655,7 +654,7 @@
   gap: 0.45rem;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) and (any-pointer: fine) {
   .explorer-tab:hover {
     color: var(--text-primary);
     background: var(--bg-hover);
@@ -682,8 +681,32 @@
 }
 
 @media (max-width: 640px) {
+  .home-hero {
+    padding: 3.5rem 0 2.75rem;
+  }
+  .page-header {
+    padding: 2.75rem 0 2.25rem;
+  }
   .explorer-section {
     padding: 1.5rem 0 3.25rem;
+  }
+  .filter-btn {
+    min-height: 40px;
+    padding: 0.45rem 0.9rem;
+  }
+  .faq-trigger {
+    min-height: 48px;
+    padding: 1rem 1.1rem;
+  }
+  .docs-content,
+  .doc-section,
+  .license-doc {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .license-doc,
+  .download-hero-panel {
+    padding: 1.35rem;
   }
   .explorer-nav {
     display: flex;
@@ -855,7 +878,7 @@
   word-break: break-word;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) and (any-pointer: fine) {
   .release-card:hover {
     border-color: var(--border-strong);
     background: var(--bg-elevated);

@@ -21,7 +21,10 @@
 }
 
 /* Subtle AMOLED Ambient Lighting & Continuous Loops */
-.hero-glow {
+.hero-glow,
+.page-header::before,
+.explorer-section::before {
+  content: "";
   position: absolute;
   top: -160px;
   left: 50%;
@@ -32,6 +35,26 @@
   pointer-events: none;
   z-index: 0;
   animation: ambient-drift 12s ease-in-out infinite alternate;
+}
+
+.explorer-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.explorer-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+  animation: pulse-dot 2.6s ease-in-out infinite;
 }
 
 @keyframes ambient-drift {
@@ -85,15 +108,24 @@
   animation: hero-enter 0.55s var(--ease) both;
 }
 
-.hero-stagger-1 { animation-delay: 0.04s; }
-.hero-stagger-2 { animation-delay: 0.1s; }
-.hero-stagger-3 { animation-delay: 0.16s; }
-.hero-stagger-4 { animation-delay: 0.22s; }
+.hero-stagger-1 { animation-delay: 0.08s; }
+.hero-stagger-2 { animation-delay: 0.22s; }
+.hero-stagger-3 { animation-delay: 0.60s; }
+.hero-stagger-4 { animation-delay: 0.78s; }
+
+.page-title,
+.page-lead {
+  animation: hero-enter 0.55s var(--ease) both;
+}
+
+.page-lead {
+  animation-delay: 0.08s;
+}
 
 @keyframes hero-enter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
@@ -113,12 +145,24 @@
   transform: translateY(0);
 }
 
+@media (max-width: 640px) {
+  .hero-glow,
+  .page-header::before,
+  .explorer-section::before {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .page-shell,
   .hero-glow,
+  .page-header::before,
+  .explorer-section::before,
+  .eyebrow::before,
   .badge-dot,
   .hero-identity-icon,
   .release-card,
@@ -142,4 +186,118 @@
   .panel:hover {
     transform: none;
   }
+}
+
+/* Two-line Hero Heading Reveal */
+.hero-line {
+  display: block;
+  animation: hero-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-line-1 { animation-delay: 0.22s; }
+.hero-line-2 { animation-delay: 0.40s; }
+
+body.is-page-hidden .hero-glow,
+body.is-page-hidden .page-header::before,
+body.is-page-hidden .explorer-section::before,
+body.is-page-hidden .eyebrow::before,
+body.is-page-hidden .badge-dot,
+body.is-page-hidden .hero-identity-icon {
+  animation-play-state: paused !important;
+}
+
+/* Primary CTA light sweep */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  .btn-primary:hover::after {
+    left: 140%;
+  }
+  .btn-primary:hover .btn-icon {
+    transform: translateY(2px);
+    transition: transform 0.22s var(--ease);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line {
+    animation: none !important;
+  }
+  .btn-primary::after {
+    display: none;
+  }
+}
+
+/* Sibixel Orbital Cursor (Desktop fine-pointer only) */
+@media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.has-orbital-cursor,
+  html.has-orbital-cursor a,
+  html.has-orbital-cursor button {
+    cursor: none !important;
+  }
+  html.has-orbital-cursor input,
+  html.has-orbital-cursor textarea,
+  html.has-orbital-cursor select {
+    cursor: text !important;
+  }
+}
+
+.orbital-dot,
+.orbital-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease;
+}
+
+.orbital-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px rgba(0, 210, 255, 0.7);
+}
+
+.orbital-ring {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 1.5px solid rgba(0, 210, 255, 0.55);
+  transition: width 0.2s var(--ease), height 0.2s var(--ease), margin 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.orbital-ring.is-hover {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 14px rgba(0, 210, 255, 0.28);
+}
+
+.orbital-ring.is-click {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-color: #ffffff;
 }

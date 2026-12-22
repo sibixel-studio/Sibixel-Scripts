@@ -1,12 +1,15 @@
 :root {
-  --bg-pure: #000000;
-  --bg-deep: #050505;
-  --bg-surface: #0a0a0a;
-  --bg-elevated: #101010;
-  --bg-hover: #161616;
-  --border-hairline: #252525;
-  --border-strong: #363636;
-  --border-accent: rgba(0, 210, 255, 0.35);
+  --bg-pure: #03050a;
+  --bg-deep: #060a14;
+  --bg-surface: rgba(16, 22, 36, 0.58);
+  --bg-elevated: rgba(22, 30, 48, 0.72);
+  --bg-hover: rgba(30, 41, 64, 0.78);
+  --glass-blur: blur(20px) saturate(145%);
+  --glass-reflection: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 42%);
+  --glass-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --border-hairline: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-accent: rgba(0, 210, 255, 0.42);
 
   --text-primary: #ffffff;
   --text-secondary: #a1a1aa;
@@ -38,10 +41,43 @@ html {
   scroll-padding-top: 88px;
 }
 
+@media (min-width: 861px) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 210, 255, 0.35) var(--bg-deep);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-deep);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 210, 255, 0.28);
+    border-radius: 999px;
+    border: 2px solid var(--bg-deep);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 210, 255, 0.48);
+  }
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
   background-color: var(--bg-pure);
+  background-image:
+    linear-gradient(rgba(0, 210, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 210, 255, 0.028) 1px, transparent 1px),
+    radial-gradient(ellipse 80% 50% at 15% 10%, rgba(0, 120, 212, 0.16), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 85% 20%, rgba(0, 210, 255, 0.11), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 50% 90%, rgba(56, 189, 248, 0.08), transparent 65%);
+  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%;
   color: var(--text-primary);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -127,13 +163,14 @@ a {
   color: transparent;
 }
 
-/* Header & Segmented Pill Navigation */
+/* Header & Floating Glass Navigation */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(16px);
+  background: rgba(6, 10, 20, 0.68);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -196,13 +233,28 @@ a {
 }
 
 .nav-link {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
   color: var(--text-secondary);
   font-size: 0.86rem;
   font-weight: 500;
   padding: 0.38rem 0.9rem;
   border-radius: 999px;
-  transition: color var(--transition), background-color var(--transition);
+  transition: color var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+.nav-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.78;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.nav-link.is-active .nav-icon,
+.nav-link:hover .nav-icon {
+  opacity: 1;
 }
 
 .nav-link.is-active {
@@ -310,13 +362,41 @@ a {
   background: var(--accent-cyan);
 }
 
-/* Surfaces */
+/* Frosted Glass Surfaces & Spotlight */
 .panel {
-  background: var(--bg-surface);
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-reflection), var(--bg-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   padding: 1.75rem;
-  transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
+  box-shadow: var(--glass-shadow);
+  transition: border-color var(--transition), background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(0, 210, 255, 0.08), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  .panel:hover::before {
+    opacity: 1;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .panel,
+  .site-header {
+    background: rgba(12, 17, 29, 0.94);
+  }
 }
 
 .panel-icon {
@@ -463,7 +543,7 @@ a {
 }
 
 /* Hover-only interactions */
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) and (any-pointer: fine) {
   a:hover {
     color: var(--accent-cyan);
   }
@@ -511,21 +591,31 @@ a {
   .section {
     padding: 3.25rem 0;
   }
+  .container {
+    padding-left: max(1.15rem, env(safe-area-inset-left));
+    padding-right: max(1.15rem, env(safe-area-inset-right));
+  }
   .nav-toggle {
     display: flex;
+    width: 44px;
+    height: 44px;
   }
   .primary-nav {
     position: absolute;
     top: 72px;
     left: 0;
     right: 0;
-    background: rgba(0, 0, 0, 0.98);
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    background: rgba(6, 10, 20, 0.98);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border-hairline);
     display: none;
     flex-direction: column;
     align-items: stretch;
-    padding: 1.25rem 1.5rem;
-    gap: 1rem;
+    padding: 1rem 1.25rem 1.5rem;
+    gap: 0.85rem;
   }
   .primary-nav.is-open {
     display: flex;
@@ -535,9 +625,20 @@ a {
     align-items: stretch;
     border-radius: var(--radius-md);
     padding: 0.4rem;
+    gap: 0.25rem;
   }
   .nav-link {
     border-radius: var(--radius-sm);
-    padding: 0.6rem 0.85rem;
+    padding: 0.65rem 0.9rem;
+    min-height: 44px;
+  }
+  .primary-nav .btn {
+    min-height: 44px;
+  }
+  .back-to-top {
+    right: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
   }
 }
