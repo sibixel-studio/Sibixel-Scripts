@@ -3,7 +3,7 @@ setlocal EnableExtensions EnableDelayedExpansion
 
 :: ============================================================================
 :: SIBIXEL SCRIPTS - SYSTEM CLEANER
-:: Delete Temp and Prefetch (v1.0.1)
+:: Delete Temp and Prefetch (v1.0.3)
 :: ============================================================================
 
 title Sibixel Scripts - Delete Temp and Prefetch

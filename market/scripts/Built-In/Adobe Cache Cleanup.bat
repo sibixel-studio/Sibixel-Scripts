@@ -1,4 +1,5 @@
 @echo off
+:: Version: 1.0.2
 setlocal EnableExtensions EnableDelayedExpansion
 
 :: ============================================================================
@@ -162,6 +163,7 @@ exit /b %PS_ERR%
 :::PS::    if ($items) {
 :::PS::        $stats.ItemCount = $items.Count
 :::PS::        foreach ($item in $items) {
+:::PS::        if (($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) { Write-Host '  [SKIPPED] Junction/symlink' -ForegroundColor Yellow; continue }
 :::PS::            if ($item.PSIsContainer) {
 :::PS::                $stats.DirCount++
 :::PS::                $subFiles = Get-ChildItem -LiteralPath $item.FullName -Recurse -File -Force -ErrorAction SilentlyContinue

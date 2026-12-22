@@ -2,7 +2,7 @@
 setlocal EnableExtensions EnableDelayedExpansion
 
 :: ============================================================================
-:: SIBIXEL SCRIPTS - Clear Delivery Optimization Cache (v1.0.1)
+:: SIBIXEL SCRIPTS - Clear Delivery Optimization Cache (v1.0.3)
 :: Utility to safely clear Windows Delivery Optimization cache
 :: ============================================================================
 
@@ -304,6 +304,7 @@ exit /b %PS_ERR%
 :::PS::            Write-Host "  Clearing Delivery Optimization cache files under: $vp" -ForegroundColor Cyan
 :::PS::            $topItems = @(Get-ChildItem -LiteralPath $vp -Force -ErrorAction SilentlyContinue)
 :::PS::            foreach ($item in $topItems) {
+:::PS::        if (($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) { Write-Host '  [SKIPPED] Junction/symlink' -ForegroundColor Yellow; continue }
 :::PS::                $itemSizeBytes = [long]0
 :::PS::                if ($item.PSIsContainer) {
 :::PS::                    $subFiles = Get-ChildItem -LiteralPath $item.FullName -Recurse -File -ErrorAction SilentlyContinue

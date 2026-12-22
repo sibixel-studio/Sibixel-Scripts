@@ -1,4 +1,5 @@
 @echo off
+:: Version: 1.0.2
 setlocal EnableExtensions EnableDelayedExpansion
 title Sibixel Scripts - Antigravity IDE Cache Cleanup
 cd /d "%~dp0"

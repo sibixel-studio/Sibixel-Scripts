@@ -1,4 +1,5 @@
 @echo off
+:: Version: 1.0.2
 setlocal EnableExtensions EnableDelayedExpansion
 title Sibixel Scripts - Windows Thumbnail Cache Cleanup
 cd /d "%~dp0"

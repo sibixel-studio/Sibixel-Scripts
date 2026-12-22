@@ -22,7 +22,7 @@
     {
       "id": "adobe-cache-cleanup",
       "name": "Adobe Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Adobe Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Adobe Cache Cleanup.bat"
@@ -30,7 +30,7 @@
     {
       "id": "adobe-camera-raw-cache-cleanup",
       "name": "Adobe Camera Raw Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Adobe Camera Raw Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Adobe Camera Raw Cache Cleanup.bat"
@@ -38,7 +38,7 @@
     {
       "id": "adobe-media-cache-cleanup",
       "name": "Adobe Media Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Adobe Media Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Adobe Media Cache Cleanup.bat"
@@ -46,7 +46,7 @@
     {
       "id": "after-effects-disk-cache-cleanup",
       "name": "After Effects Disk Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the After Effects Disk Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/After Effects Disk Cache Cleanup.bat"
@@ -54,7 +54,7 @@
     {
       "id": "amd-shader-cache-cleanup",
       "name": "AMD Shader Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the AMD Shader Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/AMD Shader Cache Cleanup.bat"
@@ -62,7 +62,7 @@
     {
       "id": "antigravity-ide-cache-cleanup",
       "name": "Antigravity IDE Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Antigravity IDE Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Antigravity IDE Cache Cleanup.bat"
@@ -79,7 +79,7 @@
     {
       "id": "blender-cache-cleanup",
       "name": "Blender Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Blender Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Blender Cache Cleanup.bat"
@@ -96,7 +96,7 @@
     {
       "id": "blender-temporary-files-cleanup",
       "name": "Blender Temporary Files Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Blender Temporary Files Cleanup maintenance utility.",
       "file": "scripts/Built-In/Blender Temporary Files Cleanup.bat"
@@ -104,7 +104,7 @@
     {
       "id": "brave-browser-cache-cleanup",
       "name": "Brave Browser Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Brave Browser Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Brave Browser Cache Cleanup.bat"
@@ -112,7 +112,7 @@
     {
       "id": "clean-autodesk-cache",
       "name": "Clean Autodesk Cache",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Clean Autodesk Cache maintenance utility.",
       "file": "scripts/Built-In/Clean Autodesk Cache.bat"
@@ -120,7 +120,7 @@
     {
       "id": "clean-chaos-cache",
       "name": "Clean Chaos Cache",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Clean Chaos Cache maintenance utility.",
       "file": "scripts/Built-In/Clean Chaos Cache.bat"
@@ -128,7 +128,7 @@
     {
       "id": "clean-windows-error-reports",
       "name": "Clean Windows Error Reports",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Clean Windows Error Reports maintenance utility.",
       "file": "scripts/Built-In/Clean Windows Error Reports.bat"
@@ -136,7 +136,7 @@
     {
       "id": "clean-zbrush-cache",
       "name": "Clean ZBrush Cache",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Clean ZBrush Cache maintenance utility.",
       "file": "scripts/Built-In/Clean ZBrush Cache.bat"
@@ -153,7 +153,7 @@
     {
       "id": "clear-delivery-optimization-cache",
       "name": "Clear Delivery Optimization Cache",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "type": "builtin",
       "description": "Runs the Clear Delivery Optimization Cache maintenance utility.",
       "file": "scripts/Built-In/Clear Delivery Optimization Cache.bat"
@@ -161,7 +161,7 @@
     {
       "id": "clear-directx-shader-cache",
       "name": "Clear DirectX Shader Cache",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Clear DirectX Shader Cache maintenance utility.",
       "file": "scripts/Built-In/Clear DirectX Shader Cache.bat"
@@ -169,7 +169,7 @@
     {
       "id": "clear-flush-dns-cache",
       "name": "Clear Flush DNS Cache",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "type": "extra",
       "description": "Clears the Windows DNS resolver cache using ipconfig /flushdns.",
       "file": "scripts/extra/Clear Flush DNS Cache.bat",
@@ -178,7 +178,7 @@
     {
       "id": "clear-nvidia-shader-cache",
       "name": "Clear NVIDIA Shader Cache",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Clear NVIDIA Shader Cache maintenance utility.",
       "file": "scripts/Built-In/Clear NVIDIA Shader Cache.bat"
@@ -186,7 +186,7 @@
     {
       "id": "clear-windows-update-cache",
       "name": "Clear Windows Update Cache",
-      "version": "1.0.2",
+      "version": "1.0.4",
       "type": "builtin",
       "description": "Runs the Clear Windows Update Cache maintenance utility.",
       "file": "scripts/Built-In/Clear Windows Update Cache.bat"
@@ -194,7 +194,7 @@
     {
       "id": "davinci-resolve-cache-cleanup",
       "name": "DaVinci Resolve Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the DaVinci Resolve Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/DaVinci Resolve Cache Cleanup.bat"
@@ -202,7 +202,7 @@
     {
       "id": "delete-temp-and-prefetch",
       "name": "Delete Temp and Prefetch",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "type": "builtin",
       "description": "Runs the Delete Temp and Prefetch maintenance utility.",
       "file": "scripts/Built-In/Delete Temp and Prefetch.bat"
@@ -272,7 +272,7 @@
     {
       "id": "google-chrome-cache-cleanup",
       "name": "Google Chrome Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Google Chrome Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Google Chrome Cache Cleanup.bat"
@@ -280,7 +280,7 @@
     {
       "id": "google-drivefs-cache-cleanup",
       "name": "Google DriveFS Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Google DriveFS Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Google DriveFS Cache Cleanup.bat"
@@ -315,7 +315,7 @@
     {
       "id": "microsoft-edge-cache-cleanup",
       "name": "Microsoft Edge Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Microsoft Edge Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Microsoft Edge Cache Cleanup.bat"
@@ -332,7 +332,7 @@
     {
       "id": "mozilla-firefox-cache-cleanup",
       "name": "Mozilla Firefox Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Mozilla Firefox Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Mozilla Firefox Cache Cleanup.bat"
@@ -340,7 +340,7 @@
     {
       "id": "node-js-npm-cache-cleanup",
       "name": "Node.js npm Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Node.js npm Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Node.js npm Cache Cleanup.bat"
@@ -348,7 +348,7 @@
     {
       "id": "nuget-temporary-cache-cleanup",
       "name": "NuGet Temporary Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the NuGet Temporary Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/NuGet Temporary Cache Cleanup.bat"
@@ -356,7 +356,7 @@
     {
       "id": "photoshop-temporary-files-cleanup",
       "name": "Photoshop Temporary Files Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Photoshop Temporary Files Cleanup maintenance utility.",
       "file": "scripts/Built-In/Photoshop Temporary Files Cleanup.bat"
@@ -364,7 +364,7 @@
     {
       "id": "pnpm-store-prune",
       "name": "pnpm Store Prune",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the pnpm Store Prune maintenance utility.",
       "file": "scripts/Built-In/pnpm Store Prune.bat"
@@ -381,7 +381,7 @@
     {
       "id": "python-pip-cache-cleanup",
       "name": "Python pip Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Python pip Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Python pip Cache Cleanup.bat"
@@ -407,7 +407,7 @@
     {
       "id": "substance-3d-painter-cache-cleanup",
       "name": "Substance 3D Painter Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Substance 3D Painter Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Substance 3D Painter Cache Cleanup.bat"
@@ -415,7 +415,7 @@
     {
       "id": "unity-package-cache-cleanup",
       "name": "Unity Package Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Unity Package Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Unity Package Cache Cleanup.bat"
@@ -423,7 +423,7 @@
     {
       "id": "unreal-engine-derived-data-cache-cleanup",
       "name": "Unreal Engine Derived Data Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Unreal Engine Derived Data Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Unreal Engine Derived Data Cache Cleanup.bat"
@@ -449,7 +449,7 @@
     {
       "id": "visual-studio-code-cache-cleanup",
       "name": "Visual Studio Code Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Visual Studio Code Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Visual Studio Code Cache Cleanup.bat"
@@ -492,7 +492,7 @@
     {
       "id": "windows-thumbnail-cache-cleanup",
       "name": "Windows Thumbnail Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Windows Thumbnail Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Windows Thumbnail Cache Cleanup.bat"
@@ -500,7 +500,7 @@
     {
       "id": "yarn-cache-cleanup",
       "name": "Yarn Cache Cleanup",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "type": "builtin",
       "description": "Runs the Yarn Cache Cleanup maintenance utility.",
       "file": "scripts/Built-In/Yarn Cache Cleanup.bat"

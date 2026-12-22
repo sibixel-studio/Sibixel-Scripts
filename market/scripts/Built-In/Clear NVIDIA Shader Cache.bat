@@ -1,4 +1,5 @@
 @echo off
+:: Version: 1.0.2
 setlocal EnableExtensions EnableDelayedExpansion
 
 :: ============================================================================
@@ -201,6 +202,7 @@ exit /b %PS_ERR%
 :::PS::        Write-Host "  Clearing $($t.Name) contents under $($t.Path)..." -ForegroundColor Cyan
 :::PS::        $topItems = @(Get-ChildItem -LiteralPath $t.Path -Force -ErrorAction SilentlyContinue)
 :::PS::        foreach ($item in $topItems) {
+:::PS::        if (($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) { Write-Host '  [SKIPPED] Junction/symlink' -ForegroundColor Yellow; continue }
 :::PS::            $itemSizeBytes = [long]0
 :::PS::            if ($item.PSIsContainer) {
 :::PS::                $subFiles = Get-ChildItem -LiteralPath $item.FullName -Recurse -File -ErrorAction SilentlyContinue

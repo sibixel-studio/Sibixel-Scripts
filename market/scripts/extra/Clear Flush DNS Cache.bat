@@ -1,12 +1,13 @@
 @echo off
-:: Version: 1.0.1
+:: Version: 1.0.3
 setlocal EnableExtensions DisableDelayedExpansion
 
 echo =========================================================
 echo          SIBIXEL SCRIPTS - CLEAR FLUSH DNS CACHE
 echo =========================================================
 echo(
-echo [INFO] Flushing Windows DNS resolver cache...
+echo [STAGE 1 - DNS RESOLVER CACHE]
+echo   [RUNNING] Flushing Windows DNS resolver cache...
 echo(
 
 ipconfig /flushdns
@@ -14,11 +15,27 @@ set "FLUSH_EXIT=%ERRORLEVEL%"
 
 if %FLUSH_EXIT% neq 0 (
     echo(
-    echo [FAILED] Unable to flush the DNS resolver cache ^(exit code: %FLUSH_EXIT%^).
-    echo If your system policy restricts DNS cache management, run Sibixel Scripts as Administrator and try again.
+    echo   [FAILED] Unable to flush DNS resolver cache ^(exit code: %FLUSH_EXIT%^).
+    echo   [INFO] If restricted by policy, run Sibixel Scripts as Administrator.
+    echo(
+    echo =========================================================
+    echo                     CLEANUP SUMMARY
+    echo =========================================================
+    echo   DNS Cache        : FAILED
+    echo   Space Recovered  : 0 Bytes
+    echo   Overall Status   : FAILED
+    echo =========================================================
     exit /b %FLUSH_EXIT%
 )
 
 echo(
-echo [SUCCESS] Windows DNS resolver cache was successfully flushed.
+echo   [SUCCESS] Windows DNS resolver cache flushed.
+echo(
+echo =========================================================
+echo                     CLEANUP SUMMARY
+echo =========================================================
+echo   DNS Cache        : SUCCESS
+echo   Space Recovered  : 0 Bytes
+echo   Overall Status   : SUCCESS
+echo =========================================================
 exit /b 0

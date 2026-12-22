@@ -2,7 +2,7 @@
 setlocal EnableExtensions EnableDelayedExpansion
 
 :: ============================================================================
-:: SIBIXEL SCRIPTS - Clear Windows Update Cache (v1.0.2)
+:: SIBIXEL SCRIPTS - Clear Windows Update Cache (v1.0.4)
 :: Utility to safely clear Windows Update download cache (%SystemRoot%\SoftwareDistribution\Download)
 :: ============================================================================
 
@@ -220,6 +220,7 @@ exit /b %PS_ERR%
 :::PS::        Write-Host '  Skipping Windows Update Download cache cleanup (folder not found).' -ForegroundColor DarkGray
 :::PS::    }
 :::PS::    foreach ($item in $topLevelItems) {
+:::PS::        if (($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) { Write-Host '  [SKIPPED] Junction/symlink' -ForegroundColor Yellow; continue }
 :::PS::        $itemSizeBytes = [long]0
 :::PS::        if ($item.PSIsContainer) {
 :::PS::            $subFiles = Get-ChildItem -LiteralPath $item.FullName -Recurse -File -ErrorAction SilentlyContinue

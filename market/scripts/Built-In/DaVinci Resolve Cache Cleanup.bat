@@ -1,4 +1,5 @@
 @echo off
+:: Version: 1.0.2
 setlocal EnableExtensions EnableDelayedExpansion
 title Sibixel Scripts - DaVinci Resolve Cache Cleanup
 cd /d "%~dp0"

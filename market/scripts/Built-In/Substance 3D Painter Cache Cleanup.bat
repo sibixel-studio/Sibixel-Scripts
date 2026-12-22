@@ -1,4 +1,5 @@
 @echo off
+:: Version: 1.0.2
 setlocal EnableExtensions EnableDelayedExpansion
 title Sibixel Scripts - Substance 3D Painter Cache Cleanup
 cd /d "%~dp0"
