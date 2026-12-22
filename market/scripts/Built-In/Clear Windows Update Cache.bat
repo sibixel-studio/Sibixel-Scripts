@@ -2,7 +2,7 @@
 setlocal EnableExtensions EnableDelayedExpansion
 
 :: ============================================================================
-:: SIBIXEL SCRIPTS - Clear Windows Update Cache
+:: SIBIXEL SCRIPTS - Clear Windows Update Cache (v1.0.1)
 :: Utility to safely clear Windows Update download cache (%SystemRoot%\SoftwareDistribution\Download)
 :: ============================================================================
 
@@ -131,8 +131,12 @@ exit /b %PS_ERR%
 :::PS::    $targetPathRaw = Join-Path $env:SystemRoot 'SoftwareDistribution\Download'
 :::PS::    if (-not (Test-Path -LiteralPath $targetPathRaw -ErrorAction SilentlyContinue)) {
 :::PS::        Write-Host ''
-:::PS::        Write-Host "  [ERROR] Target download folder does not exist: $targetPathRaw" -ForegroundColor Red
-:::PS::        exit 1
+:::PS::        Write-Host '  [INFO] Windows Update Download cache folder not found. Nothing to clean.' -ForegroundColor Yellow
+:::PS::        Write-Host ''
+:::PS::        Write-Host '===================================================' -ForegroundColor Green
+:::PS::        Write-Host ' NOTHING TO CLEAN: Windows Update Download folder absent.' -ForegroundColor Green
+:::PS::        Write-Host '===================================================' -ForegroundColor Green
+:::PS::        exit 0
 :::PS::    }
 :::PS::
 :::PS::    $resolvedPath = [System.IO.Path]::GetFullPath($targetPathRaw)

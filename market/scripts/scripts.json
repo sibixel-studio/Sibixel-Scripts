@@ -186,7 +186,7 @@
     {
       "id": "clear-windows-update-cache",
       "name": "Clear Windows Update Cache",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "builtin",
       "description": "Runs the Clear Windows Update Cache maintenance utility.",
       "file": "scripts/Built-In/Clear Windows Update Cache.bat"
