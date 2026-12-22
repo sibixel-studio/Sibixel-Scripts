@@ -372,7 +372,7 @@
     {
       "id": "python-pyrefly-install",
       "name": "Python & Pyrefly Install",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "extra",
       "description": "Detects, installs, or updates Python and Pyrefly directly on your PC without leaving installer files in Downloads.",
       "file": "scripts/extra/Python & Pyrefly Install.bat",

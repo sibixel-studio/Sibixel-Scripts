@@ -32,7 +32,7 @@ exit /b %PS_EXIT%
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$ua = 'Sibixel-Scripts-PyPyrefly/1.0.0'
+$ua = 'Sibixel-Scripts-PyPyrefly/1.0.1'
 $archRaw = $env:PROCESSOR_ARCHITECTURE
 $pyArchSuffix = switch ($archRaw) {
     'AMD64' { '-amd64.exe' }
