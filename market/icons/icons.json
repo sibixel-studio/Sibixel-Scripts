@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "icons": [
+    {
+      "id": "fruits",
+      "name": "Fruits",
+      "version": "1.0.0",
+      "author": "Sibixel Studio",
+      "description": "Cohesive fruit-inspired vector icon pack with warm citrus strokes and fresh emerald leaf accents across all Sibixel Scripts windows.",
+      "preview": "https://raw.githubusercontent.com/sibixel-studio/Sibixel-Scripts/main/market/icons/Fruits/preview.png",
+      "download_url": "https://raw.githubusercontent.com/sibixel-studio/Sibixel-Scripts/main/market/icons/Fruits.zip",
+      "sha256": "4bbeef7f849c0fea9d04bf6c933fe1d02269305fb7374f1cb0e80e1634030f83"
+    }
+  ]
+}
