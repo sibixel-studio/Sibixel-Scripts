@@ -3,6 +3,7 @@
     {
       id: "builtin-utilities",
       name: "Built-In Cleanup & System Utilities",
+      screenshots: ["Built-In Cleanup & System Utilities.png"],
       intro: "Organized maintenance scripts for Windows, GPUs, creative suites, 3D pipelines, browsers, and developer tools.",
       description:
         "Sibixel Scripts bundles built-in batch maintenance utilities covering Windows Temp/Prefetch, Windows Update & Delivery Optimization caches, NVIDIA/AMD/DirectX shader caches, Adobe & DaVinci Resolve media caches, Blender/Unreal/Unity/ZBrush/Substance caches, web browsers, and package managers (npm, pip, NuGet, pnpm, Yarn).",
@@ -20,6 +21,7 @@
     {
       id: "execution-queue",
       name: "Execution Queue & Presets",
+      screenshots: ["Execution Queue & Presets.png"],
       intro: "Queue multiple utilities together and save reusable maintenance workflows.",
       description:
         "Instead of running cleanup scripts one by one, you can queue multiple utilities and execute them sequentially, or save your favorite combinations as Execution Presets for one-click reuse.",
@@ -37,6 +39,7 @@
     {
       id: "custom-scripts",
       name: "Custom CMD & PowerShell Scripts",
+      screenshots: ["Custom CMD & PowerShell Scripts.png"],
       intro: "Create, edit, and run your own maintenance scripts alongside built-in utilities.",
       description:
         "Sibixel Scripts supports custom Windows Command (.bat/.cmd) and PowerShell (.ps1) scripts with a built-in Script Editor, allowing you to manage personal or team workflows directly inside the app.",
@@ -54,6 +57,7 @@
     {
       id: "console-monitoring",
       name: "Real-Time Console & Health Check",
+      screenshots: ["Real-Time Console & Health Check.png"],
       intro: "Live command output streaming, structured reports, and system health visibility.",
       description:
         "Every script execution streams real-time stdout/stderr output to the Report Console and records structured execution history, alongside built-in system monitoring and Health Check tools.",
@@ -71,6 +75,7 @@
     {
       id: "uac-elevation",
       name: "UAC Elevation Awareness",
+      screenshots: [],
       intro: "Detects administrator privileges and supports elevated execution when required.",
       description:
         "Windows system services, Windows Update caches, and registry maintenance require administrator privileges. Sibixel Scripts detects your current elevation status and requests UAC elevation when needed.",
@@ -88,6 +93,7 @@
     {
       id: "themes-settings",
       name: "Themes, Shortcuts & Command Palette",
+      screenshots: ["Themes.png", "Shortcuts & Command Palette.png"],
       intro: "Dark and Light themes, keyboard shortcuts, and fast Command Palette navigation.",
       description:
         "Customize the interface with Dark or Light themes, toggle animation effects, navigate rapidly using the Command Palette, and configure application settings to match your workflow.",
@@ -105,6 +111,7 @@
     {
       id: "backup-updates",
       name: "Auto Update, Backup & Uninstall Options",
+      screenshots: ["Auto Update.png", "Backup.png", "Uninstall Options.png"],
       intro: "Built-in updates, Documents-folder user data, and flexible uninstallation.",
       description:
         "Sibixel Scripts stores user data cleanly in your Windows Documents folder, supports Backup & Restore for settings/presets/custom scripts, checks for updates automatically, and offers Complete Uninstall or Keep User Preferences.",
@@ -122,6 +129,7 @@
     {
       id: "marketplace",
       name: "Marketplace",
+      screenshots: ["Marketplace.png"],
       intro: "Browse, download, and manage community-ready scripts, audio packs, and UI themes directly inside Sibixel Scripts.",
       description:
         "The built-in Marketplace connects to the public Sibixel Scripts distribution catalogue so you can discover and install extra maintenance & software-downloader scripts, notification audio packs, and custom UI themes without leaving the application.",
@@ -197,15 +205,39 @@
   }
 
   function renderStage(feature) {
+    const shots = Array.isArray(feature.screenshots) ? feature.screenshots : [];
+    const screenshotsHtml = shots.length
+      ? `<div class="explorer-screenshots explorer-screenshots--${shots.length}">
+          ${shots
+            .map(
+              (file) => `
+                <figure class="explorer-screenshot-item">
+                  <a
+                    href="assets/screenshots/${encodeURIComponent(file)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open full-resolution screenshot: ${feature.name} — ${file.replace(/\.png$/i, "")}"
+                  >
+                    <img
+                      src="assets/screenshots/${encodeURIComponent(file)}"
+                      alt="${feature.name} — ${file.replace(/\.png$/i, "")}"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                </figure>`
+            )
+            .join("")}
+        </div>`
+      : "";
+
     stageEl.innerHTML = `
       <span class="eyebrow">Feature Explorer</span>
       <h2 style="margin:0 0 0.5rem; font-size:1.6rem;">${feature.name}</h2>
       <p style="color:var(--text-primary); font-weight:500; margin:0 0 0.75rem;">${feature.intro}</p>
       <p style="color:var(--text-secondary); margin:0;">${feature.description}</p>
 
-      <div class="explorer-screenshot-slot" aria-label="Application screenshot placeholder">
-        Application screenshots for <strong>${feature.name}</strong> will be added here once captured from the desktop app.
-      </div>
+      ${screenshotsHtml}
 
       <div class="explorer-columns">
         <div class="explorer-box">
