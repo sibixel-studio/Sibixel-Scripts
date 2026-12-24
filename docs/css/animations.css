@@ -154,40 +154,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .page-shell,
-  .hero-glow,
-  .page-header::before,
-  .explorer-section::before,
-  .eyebrow::before,
-  .badge-dot,
-  .hero-identity-icon,
-  .release-card,
-  .hero-stagger-1,
-  .hero-stagger-2,
-  .hero-stagger-3,
-  .hero-stagger-4 {
-    animation: none !important;
-  }
-  .page-shell.is-leaving {
-    transition: none;
-    transform: none;
-  }
-  .js-enabled .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .btn:hover,
-  .btn:active,
-  .panel:hover {
-    transform: none;
-  }
-}
-
 /* Two-line Hero Heading Reveal */
 .hero-line {
   display: block;
@@ -235,17 +201,8 @@ body.is-page-hidden .hero-identity-icon {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-line {
-    animation: none !important;
-  }
-  .btn-primary::after {
-    display: none;
-  }
-}
-
 /* Sibixel Orbital Cursor (Desktop fine-pointer only) */
-@media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (any-pointer: fine) {
   html.has-orbital-cursor,
   html.has-orbital-cursor a,
   html.has-orbital-cursor button {

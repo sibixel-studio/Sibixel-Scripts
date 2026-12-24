@@ -57,15 +57,13 @@
 
   // Smooth page transition for internal relative .html links + bfcache restore
   const pageShell = document.querySelector(".page-shell");
-  const prefersReduced =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   window.addEventListener("pageshow", () => {
     if (pageShell) pageShell.classList.remove("is-leaving");
     setDrawerState(false);
   });
 
-  if (pageShell && !prefersReduced) {
+  if (pageShell) {
     document.querySelectorAll('a[href$=".html"]').forEach((link) => {
       link.addEventListener("click", (e) => {
         if (
@@ -110,7 +108,7 @@
   backToTop.addEventListener("click", () => {
     window.scrollTo({
       top: 0,
-      behavior: prefersReduced ? "auto" : "smooth",
+      behavior: "smooth",
     });
   });
 
