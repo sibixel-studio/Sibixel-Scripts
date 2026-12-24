@@ -118,6 +118,23 @@
         "Eliminates manual update hunting.",
         "Gives you full control over your data when uninstalling."
       ]
+    },
+    {
+      id: "marketplace",
+      name: "Marketplace",
+      intro: "Browse, download, and manage community-ready scripts, audio packs, and UI themes directly inside Sibixel Scripts.",
+      description:
+        "The built-in Marketplace connects to the public Sibixel Scripts distribution catalogue so you can discover and install extra maintenance & software-downloader scripts, notification audio packs, and custom UI themes without leaving the application.",
+      howItWorks: [
+        "Open Marketplace from the application sidebar to browse Scripts, Audios, and Themes.",
+        "Select any item to view its description, version, and administrator requirements, then download or install it.",
+        "Access installed extra scripts alongside your utilities, or apply downloaded themes and audio cues in Settings."
+      ],
+      benefits: [
+        "Expands Sibixel Scripts with extra utilities, software downloaders, audio packs, and themes on demand.",
+        "Keeps installed Marketplace items organized and version-tracked against the public catalogue.",
+        "Requires no manual file extraction or folder hunting."
+      ]
     }
   ];
 
